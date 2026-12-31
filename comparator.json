@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PolymerFolding.dna_folding_entropy_rate_loop_trichotomy",
+    "PolymerFolding.rate_properties",
+    "PolymerFolding.graph_classes",
+    "PolymerFolding.clique_rate",
+    "PolymerFolding.resolvent_invariants",
+    "PolymerFolding.jump_criterion",
+    "PolymerFolding.blowUp_law",
+    "PolymerFolding.involutive_coefficients",
+    "PolymerFolding.complete_simple_coefficients",
+    "PolymerFolding.dna_specializations"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

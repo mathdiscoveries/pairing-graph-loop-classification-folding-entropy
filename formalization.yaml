@@ -1,0 +1,346 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Pairing-Graph and Loop Classification of Folding Entropy"
+  description: "For nonempty symmetric relations on finite alphabets of size at least two, we count distinct words admitting a noncrossing partial matching with a fixed minimum loop. The library treats existence of the entropy rate at positive densities, the graph classification, rank-one rates, the zero-loop jump and algebraic coefficient formulas. In rank at least two the library proves all six small-gap regimes, including the quadratic terms for every fixed minimum loop of at least three. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/pairing-graph-loop-classification-folding-entropy"
+  authors: ["Tyler B. Hughes"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Tyler B. Hughes"]
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05A16", "92D20"]
+sources:
+  - title: "Pairing-Graph and Loop Classification of Folding Entropy"
+    authors: ["Tyler B. Hughes"]
+    id: "https://doi.org/10.5281/zenodo.25827242"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25827242"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion paper. The Lean library covers the entropy rates, pairing graphs, small-gap expansions and coefficient formulas. Companion page: https://mathdiscoveries.org/results/pairing-graph-loop-classification-folding-entropy."
+  - title: "Exact Asymptotic Count of Foldable DNA Strands with Few Unpaired Bases and Minimum Loop Three"
+    authors: ["Tyler B. Hughes"]
+    id: "mathdisc:dna-folding-entropy-three-base-loop-crossover-prove"
+    type: paper
+    location: "https://mathdiscoveries.org/results/pairing-graph-loop-classification-folding-entropy"
+    relationship: adapts
+    author_endorsement: participated
+    note: "Earlier manuscript on Watson–Crick and wobble pairing at minimum loop three. The location points to the self-contained rederivation in the companion paper. The written proof in sources/proof.md adapts its two-matching contraction and its stack-tree rigidity. Lean derives the shared loop-three endpoints in dna_limits by counting sparse sets of positions. Lean proves exponential contraction with a different constant by a local edit in contraction. Frame.recover and frame_bound give a finite counting version of the rigidity argument."
+  - title: "Enumerating secondary structures and structural moieties for circular RNAs"
+    authors:
+      - "Jose A. Cuesta"
+      - "Susanna Manrubia"
+    id: "arXiv:1607.04435"
+    type: paper
+    location: "https://arxiv.org/abs/1607.04435"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Its generating function for secondary structures by length and number of pairs, multiplied by the number of words for one fold, gives the limits log 4 and log 6 in dna_specializations and the upper bound at loop one in loop_one_upper. For the two limits the Lean proof counts sparse sets of positions instead. For the upper bound at loop one it uses a weighted count of the patterns of openings, closings and gaps in weighted_count."
+  - title: "Small-world networks and RNA secondary structures"
+    authors:
+      - "Defne Surujon"
+      - "Yann Ponty"
+      - "Peter Clote"
+    id: "arXiv:1807.03911"
+    type: paper
+    location: "https://arxiv.org/abs/1807.03911"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Its grammar for secondary structures and its pair probabilities give the same limits log 4 and log 6 in dna_specializations. The Lean proof counts sparse sets of positions instead."
+  - title: "Large Deviations for Random Trees and the Branching of RNA Secondary Structures"
+    authors:
+      - "Yuri Bakhtin"
+      - "Christine E. Heitsch"
+    id: "arXiv:0803.3990"
+    type: paper
+    location: "https://arxiv.org/abs/0803.3990"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "The number of plane trees with given degrees, which it uses, gives the same limits log 4 and log 6 in dna_specializations. The Lean proof counts sparse sets of positions instead."
+  - title: "New alphabet-dependent morphological transition in a random RNA alignment"
+    authors:
+      - "Olga V. Valba"
+      - "Mikhail V. Tamm"
+      - "Sergei K. Nechaev"
+    id: "arXiv:1109.5410"
+    type: paper
+    location: "https://arxiv.org/abs/1109.5410"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on alphabet size and the typical paired fraction."
+  - title: "Combinatorics of locally optimal RNA secondary structures"
+    authors:
+      - "Éric Fusy"
+      - "Peter Clote"
+    id: "arXiv:1112.4610"
+    type: paper
+    location: "https://arxiv.org/abs/1112.4610"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on counting locally optimal RNA structures."
+  - title: "New phase transition in random planar diagrams and RNA-type matching"
+    authors:
+      - "Andrey Y. Lokhov"
+      - "Sergei K. Nechaev"
+      - "Mikhail V. Tamm"
+      - "Olga V. Valba"
+    id: "arXiv:1307.2170"
+    type: paper
+    location: "https://arxiv.org/abs/1307.2170"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on random planar diagrams with independent contacts."
+  - title: "Faster Algorithms for RNA-folding using the Four-Russians method"
+    authors:
+      - "Balaji Venkatachalam"
+      - "Dan Gusfield"
+      - "Yelena Frid"
+    id: "arXiv:1307.7820"
+    type: paper
+    location: "https://arxiv.org/abs/1307.7820"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on algorithms for optimizing a fold of one sequence."
+  - title: "Valid plane trees: Combinatorial models for RNA secondary structures with Watson-Crick base pairs"
+    authors:
+      - "Frances Black"
+      - "Elizabeth Drellich"
+      - "Julianna Tymoczko"
+    id: "arXiv:1501.03238"
+    type: paper
+    location: "https://arxiv.org/abs/1501.03238"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on plane trees representing Watson–Crick folds."
+  - title: "Combinatorial RNA Design: Designability and Structure-Approximating Algorithm in Watson-Crick and Nussinov-Jacobson Energy Models"
+    authors:
+      - "Jozef Haleš"
+      - "Alice Héliou"
+      - "Ján Maňuch"
+      - "Yann Ponty"
+      - "Ladislav Stacho"
+    id: "arXiv:1603.03577"
+    type: paper
+    location: "https://arxiv.org/abs/1603.03577"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on designability of RNA structures. Published/alternate record: arXiv:1502.03201."
+  - title: "$k$-Foldability of Words"
+    authors:
+      - "Beth Bjorkman"
+      - "Garner Cochran"
+      - "Wei Gao"
+      - "Lauren Keough"
+      - "Rachel Kirsch"
+      - "Mitch Phillipson"
+      - "Danny Rorabaugh"
+      - "Heather Smith"
+      - "Jennifer Wise"
+    id: "arXiv:1710.10616"
+    type: paper
+    location: "https://arxiv.org/abs/1710.10616"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on counting perfectly foldable words over complementary alphabets."
+  - title: "On the Complexity of the Cogrowth Sequence"
+    authors:
+      - "Jason Bell"
+      - "Marni Mishna"
+    id: "arXiv:1805.08118"
+    type: paper
+    location: "https://arxiv.org/abs/1805.08118"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on counting words representing the identity in a group."
+  - title: "A note on some conjectures about combinatorial models for RNA secondary structures"
+    authors:
+      - "Adam Zsolt Wagner"
+    id: "arXiv:1901.10238"
+    type: paper
+    location: "https://arxiv.org/abs/1901.10238"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on counting valid plane trees for given primary sequences."
+  - title: "Random words in free groups, non-crossing matchings and RNA secondary structures"
+    authors:
+      - "Siddhartha Gadgil"
+      - "Manjunath Krishnapur"
+    id: "arXiv:2007.12109"
+    type: paper
+    location: "https://arxiv.org/abs/2007.12109"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on the free group model of complete noncrossing matchings."
+  - title: "Exact enumeration of RNA secondary structures by helices and loops"
+    authors:
+      - "Ricky X. F. Chen"
+      - "Christian M. Reidys"
+      - "Michael S. Waterman"
+    id: "arXiv:2407.06220"
+    type: paper
+    location: "https://arxiv.org/abs/2407.06220"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on enumerating structures by helices and loops."
+  - title: "Optimal coding for the deletion channel with small deletion probability"
+    authors:
+      - "Yashodhan Kanoria"
+      - "Andrea Montanari"
+    id: "arXiv:1104.5546"
+    type: paper
+    location: "https://arxiv.org/abs/1104.5546"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on a related expansion for the deletion channel."
+  - title: "Hairpin Structures in DNA Words"
+    authors:
+      - "Lila Kari"
+      - "Stavros Konstantinidis"
+      - "Elena Losseva"
+      - "Petr Sosík"
+      - "Gabriel Thierrin"
+    id: "doi:10.1007/11753681_12"
+    type: paper
+    location: "https://doi.org/10.1007/11753681_12"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on algebraic properties of hairpins in DNA words."
+  - title: "Asymptotic expected number of base pairs in optimal secondary structure for random RNA using the Nussinov–Jacobson energy model"
+    authors:
+      - "Peter Clote"
+      - "Evangelos Kranakis"
+      - "Danny Krizanc"
+      - "Ladislav Stacho"
+    id: "doi:10.1016/j.dam.2005.04.022"
+    type: paper
+    location: "https://doi.org/10.1016/j.dam.2005.04.022"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on the mean optimum number of base pairs in random RNA."
+  - title: "RNAdualPF: software to compute the dual partition function with sample applications in molecular evolution theory"
+    authors:
+      - "Juan Antonio Garcia-Martin"
+      - "Amir H. Bayegan"
+      - "Ivan Dotu"
+      - "Peter Clote"
+    id: "doi:10.6084/m9.figshare.c.3633344.v1"
+    type: other
+    location: "https://doi.org/10.6084/m9.figshare.c.3633344.v1"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on summing sequence weights for a fixed target structure."
+  - title: "Watson-Crick pairing, the Heisenberg group and Milnor invariants"
+    authors:
+      - "Siddhartha Gadgil"
+    id: "arXiv:0809.3110"
+    type: paper
+    location: "https://arxiv.org/abs/0809.3110"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Topological transition in disordered planar matching: combinatorial arcs expansion"
+    authors:
+      - "Andrey Y. Lokhov"
+      - "Olga V. Valba"
+      - "Sergei K. Nechaev"
+      - "Mikhail V. Tamm"
+    id: "arXiv:1406.5537"
+    type: paper
+    location: "https://arxiv.org/abs/1406.5537"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "RNA secondary structures having a compatible sequence of certain nucleotide ratios"
+    authors:
+      - "Christopher L. Barrett"
+      - "Thomas J. X. Li"
+      - "Christian M. Reidys"
+    id: "arXiv:1603.03653"
+    type: paper
+    location: "https://arxiv.org/abs/1603.03653"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Statistical Analysis of Hairpins and BasePairs in RNA Secondary Structures"
+    authors:
+      - "AJ Bu"
+      - "Manuel Kauers"
+      - "Doron Zeilberger"
+    id: "arXiv:2602.19255"
+    type: paper
+    location: "https://arxiv.org/abs/2602.19255"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "DNA Codes that Avoid Secondary Structures"
+    authors:
+      - "Olgica Milenkovic"
+      - "Navin Kashyap"
+    id: "arXiv:cs/0508055"
+    type: paper
+    location: "https://arxiv.org/abs/cs/0508055"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "CompletePairingGraphMinimumLoopClassification"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "CompletePairingGraphMinimumLoopClassification/Verify.lean"
+  sanity_file: "CompletePairingGraphMinimumLoopClassification/Sanity.lean"
+verification:
+  status: "verified"
+  compared_theorems: 10
+  exact_claims: 11
+  total_claims: 11
+  sorry_count: 0
+  native_decide_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  human_refereed: false
+  disclosure: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+related_formalizations: []
+status:
+  scope: "The library proves all ten comparison targets covering all eleven claim groups."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "Lean checks the implementation modules. Verify.lean prints axiom dependencies of the listed declarations."
+      prompting_notes: "Translate the mathematical statements and construct proofs from the companion argument."
+  spend_usd: "not tracked"
+  notes: "The human author built and operated the automated workflow and oversees release decisions. AI systems handled mathematical discovery, proof drafting and Lean 4 formalization. The Lean 4 kernel checks the implementation library and Verify.lean reports axiom dependencies. Challenge.lean contains specification placeholders for the Palomar Comparator. The exact model versions for any unrecorded AI stages are unknown."
+fidelity:
+  divergences: "The right endpoint for positive loops uses a direct encoding of runs of opening positions. Finite weighted counts with a supporting line replace the probabilistic entropy lower bounds."
+review:
+  status: unchecked
+  reviewers: []
+alignment:
+  namespace: "PolymerFolding"
+  theorems:
+    - name: "dna_folding_entropy_rate_loop_trichotomy"
+      informal: "For a nonempty symmetric pairing relation on a finite alphabet of size at least two the rate exists for each positive density. The rank-one formulas are independent of minimum loop length. In rank at least two the small-gap law has six regimes."
+    - name: "rate_properties"
+      informal: "For every fixed minimum loop on such a graph the entropy rate exists at each positive density and equals the tail supremum."
+    - name: "graph_classes"
+      informal: "The three cases are complete pairing, a proper nonempty clique with isolated remaining letters, and rank at least two."
+    - name: "clique_rate"
+      informal: "In the proper clique case the rate is independent of the loop, with an exact saturation threshold and a third-order expansion."
+    - name: "resolvent_invariants"
+      informal: "At rank at least two the matrix operator is positive definite and the coefficients are rational."
+    - name: "jump_criterion"
+      informal: "For positive bulge parameter the zero-loop endpoint exceeds the logarithm of the ordered edge count exactly at rank at least two."
+    - name: "blowUp_law"
+      informal: "Replicating each letter the same positive number of times gives the count and rate scaling laws, with coefficient invariance at rank at least two."
+    - name: "involutive_coefficients"
+      informal: "For involutive pairing, including fixed points, the coefficients depend only on alphabet size."
+    - name: "complete_simple_coefficients"
+      informal: "For complete irreflexive pairing the coefficients and signs follow from the alphabet size."
+    - name: "dna_specializations"
+      informal: "For Watson–Crick and wobble pairing on four letters the result gives the constants, loop-three endpoints and short-loop expansions."

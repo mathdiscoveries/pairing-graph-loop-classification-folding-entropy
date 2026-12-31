@@ -1,0 +1,510 @@
+{
+  "definitions": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "PolymerFolding.G_fold",
+      "type": "{α : Type u} → (α → α → Prop) → ℕ → ℝ → ℝ",
+      "value": "fun {α : Type u} (R : α → α → Prop) (l : ℕ) (t : ℝ) =>\n  Filter.atTop.limUnder fun (m : ℕ) => (↑m)⁻¹ * Real.log ↑(PolymerFolding.N_fold R l m ⌊t * ↑m⌋₊)",
+      "value_typed": "fun {α : Type u} (R : α → α → Prop) (l : ℕ) (t : ℝ) =>\n  Filter.atTop.limUnder fun (m : ℕ) => (↑m : ℝ)⁻¹ * Real.log (↑(PolymerFolding.N_fold R l m ⌊t * (↑m : ℝ)⌋₊) : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "PolymerFolding.IsFold",
+      "type": "{α : Type u} → (α → α → Prop) → ℕ → {n : ℕ} → (Fin n → α) → Finset (Fin n × Fin n) → Prop",
+      "value": "fun {α : Type u} (R : α → α → Prop) (l : ℕ) {n : ℕ} (w : Fin n → α) (M : Finset (Fin n × Fin n)) =>\n  (∀ p ∈ M, ↑p.1 + l < ↑p.2 ∧ R (w p.1) (w p.2)) ∧\n    ∀ p ∈ M, ∀ a ∈ M, p ≠ a → p.1 ≠ a.1 ∧ p.1 ≠ a.2 ∧ p.2 ≠ a.1 ∧ p.2 ≠ a.2 ∧ ¬(p.1 < a.1 ∧ a.1 < p.2 ∧ p.2 < a.2)",
+      "value_typed": "fun {α : Type u} (R : α → α → Prop) (l : ℕ) {n : ℕ} (w : Fin n → α) (M : Finset (Fin n × Fin n)) =>\n  (∀ p ∈ M, (↑p.1 : ℕ) + l < (↑p.2 : ℕ) ∧ R (w p.1) (w p.2)) ∧\n    ∀ p ∈ M, ∀ a ∈ M, p ≠ a → p.1 ≠ a.1 ∧ p.1 ≠ a.2 ∧ p.2 ≠ a.1 ∧ p.2 ≠ a.2 ∧ ¬(p.1 < a.1 ∧ a.1 < p.2 ∧ p.2 < a.2)"
+    },
+    {
+      "kind": "def",
+      "name": "PolymerFolding.N_fold",
+      "type": "{α : Type u} → (α → α → Prop) → ℕ → ℕ → ℕ → ℕ",
+      "value": "fun {α : Type u} (R : α → α → Prop) (l m s : ℕ) =>\n  Nat.card\n    { w : Fin (2 * m + s) → α //\n      ∃ (M : Finset (Fin (2 * m + s) × Fin (2 * m + s))), PolymerFolding.IsFold R l w M ∧ M.card = m }"
+    },
+    {
+      "equations": [
+        {
+          "name": "PolymerFolding.R_WC.eq_1",
+          "statement": "∀ (x y : Fin 4), PolymerFolding.R_WC x y = (x = 0 ∧ y = 1 ∨ x = 1 ∧ y = 0 ∨ x = 2 ∧ y = 3 ∨ x = 3 ∧ y = 2)"
+        }
+      ],
+      "kind": "def",
+      "name": "PolymerFolding.R_WC",
+      "type": "Fin 4 → Fin 4 → Prop",
+      "value": "fun (x y : Fin 4) => x = 0 ∧ y = 1 ∨ x = 1 ∧ y = 0 ∨ x = 2 ∧ y = 3 ∨ x = 3 ∧ y = 2"
+    },
+    {
+      "kind": "def",
+      "name": "PolymerFolding.R_wobble",
+      "type": "Fin 4 → Fin 4 → Prop",
+      "value": "fun (x y : Fin 4) => PolymerFolding.R_WC x y ∨ x = 1 ∧ y = 2 ∨ x = 2 ∧ y = 1"
+    },
+    {
+      "kind": "def",
+      "name": "PolymerFolding.adjacency",
+      "type": "{α : Type u} → (R : α → α → Prop) → [DecidableRel R] → Matrix α α ℝ",
+      "value": "fun {α : Type u} (R : α → α → Prop) [DecidableRel R] => Matrix.of fun (x y : α) => if R x y then 1 else 0",
+      "value_typed": "fun {α : Type u} (R : α → α → Prop) [DecidableRel R] =>\n  (Matrix.of : (α → α → ℝ) → Matrix α α ℝ) fun (x y : α) => if R x y then 1 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "PolymerFolding.blowUp",
+      "type": "{α : Type u} → (α → α → Prop) → (r : ℕ) → α × Fin r → α × Fin r → Prop",
+      "value": "fun {α : Type u} (R : α → α → Prop) (r : ℕ) (x y : α × Fin r) => R x.1 y.1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "PolymerFolding.c3Const.eq_1",
+          "statement": "∀ {α : Type u} [inst : Fintype α] (R : α → α → Prop) [inst_1 : DecidableRel R], PolymerFolding.c3Const R = PolymerFolding.cStemConst R - 9 / 2 * ((↑(Fintype.card α) : ℝ) / (4 * PolymerFolding.pairingB R)) ^ 3"
+        }
+      ],
+      "kind": "def",
+      "name": "PolymerFolding.c3Const",
+      "type": "{α : Type u} → [Fintype α] → (R : α → α → Prop) → [DecidableRel R] → ℝ",
+      "value": "fun {α : Type u} [Fintype α] (R : α → α → Prop) [DecidableRel R] =>\n  PolymerFolding.cStemConst R - 9 / 2 * (↑(Fintype.card α) / (4 * PolymerFolding.pairingB R)) ^ 3",
+      "value_typed": "fun {α : Type u} [Fintype α] (R : α → α → Prop) [DecidableRel R] =>\n  PolymerFolding.cStemConst R - 9 / 2 * ((↑(Fintype.card α) : ℝ) / (4 * PolymerFolding.pairingB R)) ^ 3"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "PolymerFolding.c4Const",
+      "type": "{α : Type u} → [Fintype α] → (R : α → α → Prop) → [DecidableRel R] → ℝ",
+      "value": "fun {α : Type u} [Fintype α] (R : α → α → Prop) [DecidableRel R] =>\n  PolymerFolding.cStemConst R + 2 * (↑(Fintype.card α) / (4 * PolymerFolding.pairingB R)) ^ 2",
+      "value_typed": "fun {α : Type u} [Fintype α] (R : α → α → Prop) [DecidableRel R] =>\n  PolymerFolding.cStemConst R + 2 * ((↑(Fintype.card α) : ℝ) / (4 * PolymerFolding.pairingB R)) ^ 2"
+    },
+    {
+      "equations": [
+        {
+          "name": "PolymerFolding.cStemConst.eq_1",
+          "statement": "∀ {α : Type u} [inst : Fintype α] (R : α → α → Prop) [inst_1 : DecidableRel R], PolymerFolding.cStemConst R = PolymerFolding.kappa R / (16 * PolymerFolding.pairingB R ^ 2)"
+        }
+      ],
+      "kind": "def",
+      "name": "PolymerFolding.cStemConst",
+      "type": "{α : Type u} → [Fintype α] → (R : α → α → Prop) → [DecidableRel R] → ℝ",
+      "value": "fun {α : Type u} [Fintype α] (R : α → α → Prop) [DecidableRel R] =>\n  PolymerFolding.kappa R / (16 * PolymerFolding.pairingB R ^ 2)"
+    },
+    {
+      "kind": "def",
+      "name": "PolymerFolding.degree",
+      "type": "{α : Type u} → [Fintype α] → (R : α → α → Prop) → [DecidableRel R] → α → ℕ",
+      "value": "fun {α : Type u} [Fintype α] (R : α → α → Prop) [DecidableRel R] (x : α) => ∑ y : α, if R x y then 1 else 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "PolymerFolding.g₂",
+      "type": "{α : Type u} → [Fintype α] → (R : α → α → Prop) → [DecidableRel R] → ℝ",
+      "value": "fun {α : Type u} [Fintype α] (R : α → α → Prop) [DecidableRel R] =>\n  (∑ x : α, ↑(PolymerFolding.degree R x) * (↑(Fintype.card α) - ↑(PolymerFolding.degree R x)) ^ 2) /\n    ↑(PolymerFolding.pairingD R)",
+      "value_typed": "fun {α : Type u} [Fintype α] (R : α → α → Prop) [DecidableRel R] =>\n  (∑ x : α, (↑(PolymerFolding.degree R x) : ℝ) * ((↑(Fintype.card α) : ℝ) - (↑(PolymerFolding.degree R x) : ℝ)) ^ 2) /\n    (↑(PolymerFolding.pairingD R) : ℝ)"
+    },
+    {
+      "equations": [
+        {
+          "name": "PolymerFolding.kappa.eq_1",
+          "statement": "∀ {α : Type u} [inst : Fintype α] (R : α → α → Prop) [inst_1 : DecidableRel R], PolymerFolding.kappa R = 2 * PolymerFolding.g₂ R + 2 * PolymerFolding.r₂ R - 8 * PolymerFolding.pairingB R ^ 2 - PolymerFolding.pairingS R"
+        }
+      ],
+      "kind": "def",
+      "name": "PolymerFolding.kappa",
+      "type": "{α : Type u} → [Fintype α] → (R : α → α → Prop) → [DecidableRel R] → ℝ",
+      "value": "fun {α : Type u} [Fintype α] (R : α → α → Prop) [DecidableRel R] =>\n  2 * PolymerFolding.g₂ R + 2 * PolymerFolding.r₂ R - 8 * PolymerFolding.pairingB R ^ 2 - PolymerFolding.pairingS R"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "PolymerFolding.pairingB.eq_1",
+          "statement": "∀ {α : Type u} [inst : Fintype α] (R : α → α → Prop) [inst_1 : DecidableRel R], PolymerFolding.pairingB R = (∑ x : α, (↑(PolymerFolding.degree R x) : ℝ) * ((↑(Fintype.card α) : ℝ) - (↑(PolymerFolding.degree R x) : ℝ))) / (2 * (↑(PolymerFolding.pairingD R) : ℝ))"
+        }
+      ],
+      "kind": "def",
+      "name": "PolymerFolding.pairingB",
+      "type": "{α : Type u} → [Fintype α] → (R : α → α → Prop) → [DecidableRel R] → ℝ",
+      "value": "fun {α : Type u} [Fintype α] (R : α → α → Prop) [DecidableRel R] =>\n  (∑ x : α, ↑(PolymerFolding.degree R x) * (↑(Fintype.card α) - ↑(PolymerFolding.degree R x))) /\n    (2 * ↑(PolymerFolding.pairingD R))",
+      "value_typed": "fun {α : Type u} [Fintype α] (R : α → α → Prop) [DecidableRel R] =>\n  (∑ x : α, (↑(PolymerFolding.degree R x) : ℝ) * ((↑(Fintype.card α) : ℝ) - (↑(PolymerFolding.degree R x) : ℝ))) /\n    (2 * (↑(PolymerFolding.pairingD R) : ℝ))"
+    },
+    {
+      "kind": "def",
+      "name": "PolymerFolding.pairingD",
+      "type": "{α : Type u} → [Fintype α] → (R : α → α → Prop) → [DecidableRel R] → ℕ",
+      "value": "fun {α : Type u} [Fintype α] (R : α → α → Prop) [DecidableRel R] => ∑ x : α, PolymerFolding.degree R x"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "PolymerFolding.pairingS.eq_1",
+          "statement": "∀ {α : Type u} [inst : Fintype α] (R : α → α → Prop) [inst_1 : DecidableRel R], PolymerFolding.pairingS R = ((((Matrix.of : (α → α → ℝ) → Matrix α α ℝ) fun (x x_1 : α) => 1) - PolymerFolding.adjacency R).transpose * Function.invFun (fun (X : Matrix α α ℝ) => X - (↑(PolymerFolding.pairingD R) : ℝ)⁻¹ • (PolymerFolding.adjacency R * X * PolymerFolding.adjacency R)) (((Matrix.of : (α → α → ℝ) → Matrix α α ℝ) fun (x x_1 : α) => 1) - PolymerFolding.adjacency R)).trace"
+        }
+      ],
+      "kind": "def",
+      "name": "PolymerFolding.pairingS",
+      "type": "{α : Type u} → [Fintype α] → (R : α → α → Prop) → [DecidableRel R] → ℝ",
+      "value": "fun {α : Type u} [Fintype α] (R : α → α → Prop) [DecidableRel R] =>\n  have A := PolymerFolding.adjacency R;\n  have N := (Matrix.of fun (x x_1 : α) => 1) - A;\n  have L := fun (X : Matrix α α ℝ) => X - (↑(PolymerFolding.pairingD R))⁻¹ • (A * X * A);\n  (N.transpose * Function.invFun L N).trace",
+      "value_typed": "fun {α : Type u} [Fintype α] (R : α → α → Prop) [DecidableRel R] =>\n  have A := PolymerFolding.adjacency R;\n  have N := ((Matrix.of : (α → α → ℝ) → Matrix α α ℝ) fun (x x_1 : α) => 1) - A;\n  have L := fun (X : Matrix α α ℝ) => X - (↑(PolymerFolding.pairingD R) : ℝ)⁻¹ • (A * X * A);\n  (N.transpose * Function.invFun L N).trace"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "PolymerFolding.r₂",
+      "type": "{α : Type u} → [Fintype α] → (R : α → α → Prop) → [DecidableRel R] → ℝ",
+      "value": "fun {α : Type u} [Fintype α] (R : α → α → Prop) [DecidableRel R] =>\n  (∑ v : α,\n      (↑(Fintype.card α) - ↑(PolymerFolding.degree R v)) * ∑ x : α, if R x v then 0 else ↑(PolymerFolding.degree R x)) /\n    ↑(PolymerFolding.pairingD R)",
+      "value_typed": "fun {α : Type u} [Fintype α] (R : α → α → Prop) [DecidableRel R] =>\n  (∑ v : α,\n      ((↑(Fintype.card α) : ℝ) - (↑(PolymerFolding.degree R v) : ℝ)) *\n        ∑ x : α, if R x v then 0 else (↑(PolymerFolding.degree R x) : ℝ)) /\n    (↑(PolymerFolding.pairingD R) : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "PolymerFolding.spectralRadiusSq",
+      "type": "{α : Type u} → [Fintype α] → (R : α → α → Prop) → [DecidableRel R] → ℝ",
+      "value": "fun {α : Type u} [Fintype α] (R : α → α → Prop) [DecidableRel R] =>\n  sSup ((fun (z : ℝ) => z ^ 2) '' spectrum ℝ (PolymerFolding.adjacency R))"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "PolymerFolding.G_fold",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PolymerFolding.G_fold",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PolymerFolding.N_fold",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PolymerFolding.blowUp_law",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PolymerFolding.blowUp_law",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PolymerFolding.c3Const",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PolymerFolding.c4Const",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PolymerFolding.cStemConst",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PolymerFolding.clique_rate",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PolymerFolding.clique_rate",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PolymerFolding.complete_simple_coefficients",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PolymerFolding.complete_simple_coefficients",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PolymerFolding.dna_folding_entropy_rate_loop_trichotomy",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PolymerFolding.dna_folding_entropy_rate_loop_trichotomy",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PolymerFolding.dna_specializations",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PolymerFolding.dna_specializations",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PolymerFolding.g₂",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PolymerFolding.involutive_coefficients",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PolymerFolding.jump_criterion",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PolymerFolding.jump_criterion",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PolymerFolding.pairingB",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PolymerFolding.pairingS",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PolymerFolding.pairingS",
+      "details": [
+        "Function.invFun"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PolymerFolding.rate_properties",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PolymerFolding.rate_properties",
+      "details": [
+        "Real.log",
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PolymerFolding.rate_properties",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PolymerFolding.resolvent_invariants",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PolymerFolding.r₂",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PolymerFolding.spectralRadiusSq",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "PolymerFolding.blowUp_law",
+      "statement": "∀ {α : Type u} [inst : Fintype α], 2 ≤ Fintype.card α → ∀ (R : α → α → Prop) [inst_1 : DecidableRel R], (∀ (x y : α), R x y → R y x) → (∃ (x : α) (y : α), R x y) → ∀ (r : ℕ), 1 ≤ r → (∀ (l m s : ℕ), PolymerFolding.N_fold (PolymerFolding.blowUp R r) l m s = r ^ (2 * m + s) * PolymerFolding.N_fold R l m s) ∧ (∀ (l : ℕ) (t : ℝ), 0 < t → PolymerFolding.G_fold (PolymerFolding.blowUp R r) l t = PolymerFolding.G_fold R l t + (2 + t) * Real.log ↑r) ∧ (2 ≤ (PolymerFolding.adjacency R).rank → 2 ≤ (PolymerFolding.adjacency (PolymerFolding.blowUp R r)).rank ∧ ↑(Fintype.card (α × Fin r)) / (4 * PolymerFolding.pairingB (PolymerFolding.blowUp R r)) = ↑(Fintype.card α) / (4 * PolymerFolding.pairingB R) ∧ PolymerFolding.cStemConst (PolymerFolding.blowUp R r) = PolymerFolding.cStemConst R ∧ PolymerFolding.c4Const (PolymerFolding.blowUp R r) = PolymerFolding.c4Const R ∧ PolymerFolding.c3Const (PolymerFolding.blowUp R r) = PolymerFolding.c3Const R)",
+      "statement_sha256": "fa114866041d5a277ef6b62980e0cab46c9f616c6bb735812ad8731cc6416378",
+      "statement_typed": "∀ {α : Type u} [inst : Fintype α], 2 ≤ Fintype.card α → ∀ (R : α → α → Prop) [inst_1 : DecidableRel R], (∀ (x y : α), R x y → R y x) → (∃ (x : α) (y : α), R x y) → ∀ (r : ℕ), 1 ≤ r → (∀ (l m s : ℕ), PolymerFolding.N_fold (PolymerFolding.blowUp R r) l m s = r ^ (2 * m + s) * PolymerFolding.N_fold R l m s) ∧ (∀ (l : ℕ) (t : ℝ), 0 < t → PolymerFolding.G_fold (PolymerFolding.blowUp R r) l t = PolymerFolding.G_fold R l t + (2 + t) * Real.log (↑r : ℝ)) ∧ (2 ≤ (PolymerFolding.adjacency R).rank → 2 ≤ (PolymerFolding.adjacency (PolymerFolding.blowUp R r)).rank ∧ (↑(Fintype.card (α × Fin r)) : ℝ) / (4 * PolymerFolding.pairingB (PolymerFolding.blowUp R r)) = (↑(Fintype.card α) : ℝ) / (4 * PolymerFolding.pairingB R) ∧ PolymerFolding.cStemConst (PolymerFolding.blowUp R r) = PolymerFolding.cStemConst R ∧ PolymerFolding.c4Const (PolymerFolding.blowUp R r) = PolymerFolding.c4Const R ∧ PolymerFolding.c3Const (PolymerFolding.blowUp R r) = PolymerFolding.c3Const R)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "PolymerFolding.clique_rate",
+      "statement": "∀ {α : Type u} [inst : Fintype α],\n  2 ≤ Fintype.card α →\n    ∀ (R : α → α → Prop) [inst_1 : DecidableRel R],\n      (∀ (x y : α), R x y → R y x) →\n        (∃ (x : α) (y : α), R x y) →\n          ∀ (S : Finset α),\n            S.Nonempty →\n              S ≠ Finset.univ →\n                (∀ (x y : α), R x y ↔ x ∈ S ∧ y ∈ S) →\n                  have k := ↑S.card;\n                  have q := ↑(Fintype.card α);\n                  1 ≤ S.card ∧ S.card < Fintype.card α ∧ PolymerFolding.pairingD R = S.card ^ 2 ∧ √↑(PolymerFolding.pairingD R) = k ∧ 2 * PolymerFolding.pairingB R = q - k ∧ ∀ (l : ℕ), (∀ (t : ℝ), 0 < t → PolymerFolding.G_fold R l t = if t < 2 * (q - k) / k then 2 * Real.log k + t * Real.log (q - k) + (2 + t) * Real.log (2 + t) - 2 * Real.log 2 - t * Real.log t else (2 + t) * Real.log q) ∧ Filter.Tendsto (PolymerFolding.G_fold R l) (nhdsWithin 0 (Set.Ioi 0)) (nhds (Real.log ↑(PolymerFolding.pairingD R))) ∧ (fun (t : ℝ) => PolymerFolding.G_fold R l t - (Real.log ↑(PolymerFolding.pairingD R) + t * Real.log (4 * PolymerFolding.pairingB R * Real.exp 1 / t) + t ^ 2 / 4 - t ^ 3 / 24)) =O[nhdsWithin 0 (Set.Ioi 0)] fun (t : ℝ) => t ^ 4",
+      "statement_sha256": "c6e6fc70cf99ab96d533a6c847a9c10f9e4dda551e45f380ae831bab9130e968",
+      "statement_typed": "∀ {α : Type u} [inst : Fintype α],\n  2 ≤ Fintype.card α →\n    ∀ (R : α → α → Prop) [inst_1 : DecidableRel R],\n      (∀ (x y : α), R x y → R y x) →\n        (∃ (x : α) (y : α), R x y) →\n          ∀ (S : Finset α),\n            S.Nonempty →\n              S ≠ Finset.univ →\n                (∀ (x y : α), R x y ↔ x ∈ S ∧ y ∈ S) →\n                  have k := (↑S.card : ℝ);\n                  have q := (↑(Fintype.card α) : ℝ);\n                  1 ≤ S.card ∧ S.card < Fintype.card α ∧ PolymerFolding.pairingD R = S.card ^ 2 ∧ √(↑(PolymerFolding.pairingD R) : ℝ) = k ∧ 2 * PolymerFolding.pairingB R = q - k ∧ ∀ (l : ℕ), (∀ (t : ℝ), 0 < t → PolymerFolding.G_fold R l t = if t < 2 * (q - k) / k then 2 * Real.log k + t * Real.log (q - k) + (2 + t) * Real.log (2 + t) - 2 * Real.log 2 - t * Real.log t else (2 + t) * Real.log q) ∧ Filter.Tendsto (PolymerFolding.G_fold R l) (nhdsWithin 0 (Set.Ioi 0)) (nhds (Real.log (↑(PolymerFolding.pairingD R) : ℝ))) ∧ (fun (t : ℝ) => PolymerFolding.G_fold R l t - (Real.log (↑(PolymerFolding.pairingD R) : ℝ) + t * Real.log (4 * PolymerFolding.pairingB R * Real.exp 1 / t) + t ^ 2 / 4 - t ^ 3 / 24)) =O[nhdsWithin 0 (Set.Ioi 0)] fun (t : ℝ) => t ^ 4"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "PolymerFolding.complete_simple_coefficients",
+      "statement": "∀ {α : Type u} [inst : Fintype α],\n  2 ≤ Fintype.card α →\n    ∀ (R : α → α → Prop) [inst_1 : DecidableRel R],\n      (∀ (x y : α), R x y → R y x) →\n        (∃ (x : α) (y : α), R x y) →\n          (∀ (x y : α), R x y ↔ x ≠ y) →\n            have q := ↑(Fintype.card α);\n            (PolymerFolding.adjacency R).rank = Fintype.card α ∧ PolymerFolding.pairingD R = Fintype.card α * (Fintype.card α - 1) ∧ PolymerFolding.pairingB R = 1 / 2 ∧ PolymerFolding.pairingS R = q ^ 2 * (2 * q - 3) / (q ^ 2 - q - 1) ∧ PolymerFolding.cStemConst R = -(2 * q ^ 3 - 5 * q ^ 2 + 2 * q + 2) / (4 * (q ^ 2 - q - 1)) ∧ PolymerFolding.cStemConst R < 0 ∧ PolymerFolding.c4Const R = (2 * q ^ 4 - 4 * q ^ 3 + 3 * q ^ 2 - 2 * q - 2) / (4 * (q ^ 2 - q - 1)) ∧ 0 < PolymerFolding.c4Const R ∧ PolymerFolding.c3Const R = -(9 * q ^ 5 - 9 * q ^ 4 - q ^ 3 - 20 * q ^ 2 + 8 * q + 8) / (16 * (q ^ 2 - q - 1)) ∧ PolymerFolding.c3Const R < 0",
+      "statement_sha256": "d79cca58be66fe466f0f2c22e4afc834b29a0cbdef62b0779ae80efdf8b990d2",
+      "statement_typed": "∀ {α : Type u} [inst : Fintype α],\n  2 ≤ Fintype.card α →\n    ∀ (R : α → α → Prop) [inst_1 : DecidableRel R],\n      (∀ (x y : α), R x y → R y x) →\n        (∃ (x : α) (y : α), R x y) →\n          (∀ (x y : α), R x y ↔ x ≠ y) →\n            have q := (↑(Fintype.card α) : ℝ);\n            (PolymerFolding.adjacency R).rank = Fintype.card α ∧ PolymerFolding.pairingD R = Fintype.card α * (Fintype.card α - 1) ∧ PolymerFolding.pairingB R = 1 / 2 ∧ PolymerFolding.pairingS R = q ^ 2 * (2 * q - 3) / (q ^ 2 - q - 1) ∧ PolymerFolding.cStemConst R = -(2 * q ^ 3 - 5 * q ^ 2 + 2 * q + 2) / (4 * (q ^ 2 - q - 1)) ∧ PolymerFolding.cStemConst R < 0 ∧ PolymerFolding.c4Const R = (2 * q ^ 4 - 4 * q ^ 3 + 3 * q ^ 2 - 2 * q - 2) / (4 * (q ^ 2 - q - 1)) ∧ 0 < PolymerFolding.c4Const R ∧ PolymerFolding.c3Const R = -(9 * q ^ 5 - 9 * q ^ 4 - q ^ 3 - 20 * q ^ 2 + 8 * q + 8) / (16 * (q ^ 2 - q - 1)) ∧ PolymerFolding.c3Const R < 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "PolymerFolding.dna_folding_entropy_rate_loop_trichotomy",
+      "statement": "∀ {α : Type u} [inst : Fintype α], 2 ≤ Fintype.card α → ∀ (R : α → α → Prop) [inst_1 : DecidableRel R], (∀ (x y : α), R x y → R y x) → (∃ (x : α) (y : α), R x y) → (∀ (l : ℕ) (t : ℝ), 0 < t → ∃ (g : ℝ), Filter.Tendsto (fun (m : ℕ) => (↑m)⁻¹ * Real.log ↑(PolymerFolding.N_fold R l m ⌊t * ↑m⌋₊)) Filter.atTop (nhds g)) ∧ (PolymerFolding.pairingB R = 0 → ∀ (l : ℕ) (t : ℝ), 0 < t → PolymerFolding.G_fold R l t = (2 + t) * Real.log ↑(Fintype.card α)) ∧ (0 < PolymerFolding.pairingB R ∧ PolymerFolding.spectralRadiusSq R = ↑(PolymerFolding.pairingD R) → (∀ (l₁ l₂ : ℕ) (t : ℝ), 0 < t → PolymerFolding.G_fold R l₁ t = PolymerFolding.G_fold R l₂ t) ∧ ∃ (k : ℕ), 1 ≤ k ∧ k < Fintype.card α ∧ ∀ (t : ℝ), 0 < t → PolymerFolding.G_fold R 0 t = if t < 2 * ((↑(Fintype.card α) - ↑k) / ↑k) then 2 * Real.log ↑k + t * Real.log (↑(Fintype.card α) - ↑k) + (2 + t) * Real.log (2 + t) - 2 * Real.log 2 - t * Real.log t else (2 + t) * Real.log ↑(Fintype.card α)) ∧ (0 < PolymerFolding.spectralRadiusSq R ∧ PolymerFolding.spectralRadiusSq R < ↑(PolymerFolding.pairingD R) → (Filter.liminf (PolymerFolding.G_fold R 0) (nhdsWithin 0 (Set.Ioi 0)) ≥ 1 / 2 * Real.log (2 * ↑(PolymerFolding.pairingD R) ^ 2 - (PolymerFolding.adjacency R ^ 4).trace) ∧ 1 / 2 * Real.log (2 * ↑(PolymerFolding.pairingD R) ^ 2 - (PolymerFolding.adjacency R ^ 4).trace) > Real.log ↑(PolymerFolding.pairingD R)) ∧ ((fun (t : ℝ) => PolymerFolding.G_fold R 1 t - (Real.log ↑(PolymerFolding.pairingD R) + 2 * t * Real.log (√↑(Fintype.card α) * Real.exp 1 / t))) =O[nhdsWithin 0 (Set.Ioi 0)] fun (t : ℝ) => t ^ 2 * Real.log (1 / t)) ∧ ((fun (t : ℝ) => PolymerFolding.G_fold R 2 t - (Real.log ↑(PolymerFolding.pairingD R) + t * Real.log ((4 * PolymerFolding.pairingB R + 2 * ↑(Fintype.card α)) * Real.exp 1 / t))) =O[nhdsWithin 0 (Set.Ioi 0)] fun (t : ℝ) => t ^ 2 * Real.log (1 / t)) ∧ ((fun (t : ℝ) => PolymerFolding.G_fold R 3 t - (Real.log ↑(PolymerFolding.pairingD R) + t * Real.log (4 * PolymerFolding.pairingB R * Real.exp 1 / t) + 2 * (↑(Fintype.card α) / (4 * PolymerFolding.pairingB R)) ^ (3 / 2) * t ^ (3 / 2) + PolymerFolding.c3Const R * t ^ 2)) =O[nhdsWithin 0 (Set.Ioi 0)] fun (t : ℝ) => t ^ (9 / 4) * Real.log (1 / t) ^ 3) ∧ ((fun (t : ℝ) => PolymerFolding.G_fold R 4 t - (Real.log ↑(PolymerFolding.pairingD R) + t * Real.log (4 * PolymerFolding.pairingB R * Real.exp 1 / t) + PolymerFolding.c4Const R * t ^ 2)) =O[nhdsWithin 0 (Set.Ioi 0)] fun (t : ℝ) => t ^ (9 / 4) * Real.log (1 / t) ^ 3) ∧ (∀ l ≥ 5, (fun (t : ℝ) => PolymerFolding.G_fold R l t - (Real.log ↑(PolymerFolding.pairingD R) + t * Real.log (4 * PolymerFolding.pairingB R * Real.exp 1 / t) + PolymerFolding.cStemConst R * t ^ 2)) =O[nhdsWithin 0 (Set.Ioi 0)] fun (t : ℝ) => t ^ (9 / 4) * Real.log (1 / t) ^ 3) ∧ PolymerFolding.cStemConst PolymerFolding.R_WC = 1 / 18 ∧ PolymerFolding.cStemConst PolymerFolding.R_wobble = -920 / 6517)",
+      "statement_sha256": "cd85586593d149b9e52b0c15041d69301c3f0da0f6cdcebf04341e6cde9a70eb",
+      "statement_typed": "∀ {α : Type u} [inst : Fintype α], 2 ≤ Fintype.card α → ∀ (R : α → α → Prop) [inst_1 : DecidableRel R], (∀ (x y : α), R x y → R y x) → (∃ (x : α) (y : α), R x y) → (∀ (l : ℕ) (t : ℝ), 0 < t → ∃ (g : ℝ), Filter.Tendsto (fun (m : ℕ) => (↑m : ℝ)⁻¹ * Real.log (↑(PolymerFolding.N_fold R l m ⌊t * (↑m : ℝ)⌋₊) : ℝ)) Filter.atTop (nhds g)) ∧ (PolymerFolding.pairingB R = 0 → ∀ (l : ℕ) (t : ℝ), 0 < t → PolymerFolding.G_fold R l t = (2 + t) * Real.log (↑(Fintype.card α) : ℝ)) ∧ (0 < PolymerFolding.pairingB R ∧ PolymerFolding.spectralRadiusSq R = (↑(PolymerFolding.pairingD R) : ℝ) → (∀ (l₁ l₂ : ℕ) (t : ℝ), 0 < t → PolymerFolding.G_fold R l₁ t = PolymerFolding.G_fold R l₂ t) ∧ ∃ (k : ℕ), 1 ≤ k ∧ k < Fintype.card α ∧ ∀ (t : ℝ), 0 < t → PolymerFolding.G_fold R 0 t = if t < 2 * (((↑(Fintype.card α) : ℝ) - (↑k : ℝ)) / (↑k : ℝ)) then 2 * Real.log (↑k : ℝ) + t * Real.log ((↑(Fintype.card α) : ℝ) - (↑k : ℝ)) + (2 + t) * Real.log (2 + t) - 2 * Real.log 2 - t * Real.log t else (2 + t) * Real.log (↑(Fintype.card α) : ℝ)) ∧ (0 < PolymerFolding.spectralRadiusSq R ∧ PolymerFolding.spectralRadiusSq R < (↑(PolymerFolding.pairingD R) : ℝ) → (Filter.liminf (PolymerFolding.G_fold R 0) (nhdsWithin 0 (Set.Ioi 0)) ≥ 1 / 2 * Real.log (2 * (↑(PolymerFolding.pairingD R) : ℝ) ^ 2 - (PolymerFolding.adjacency R ^ 4).trace) ∧ 1 / 2 * Real.log (2 * (↑(PolymerFolding.pairingD R) : ℝ) ^ 2 - (PolymerFolding.adjacency R ^ 4).trace) > Real.log (↑(PolymerFolding.pairingD R) : ℝ)) ∧ ((fun (t : ℝ) => PolymerFolding.G_fold R 1 t - (Real.log (↑(PolymerFolding.pairingD R) : ℝ) + 2 * t * Real.log (√(↑(Fintype.card α) : ℝ) * Real.exp 1 / t))) =O[nhdsWithin 0 (Set.Ioi 0)] fun (t : ℝ) => t ^ 2 * Real.log (1 / t)) ∧ ((fun (t : ℝ) => PolymerFolding.G_fold R 2 t - (Real.log (↑(PolymerFolding.pairingD R) : ℝ) + t * Real.log ((4 * PolymerFolding.pairingB R + 2 * (↑(Fintype.card α) : ℝ)) * Real.exp 1 / t))) =O[nhdsWithin 0 (Set.Ioi 0)] fun (t : ℝ) => t ^ 2 * Real.log (1 / t)) ∧ ((fun (t : ℝ) => PolymerFolding.G_fold R 3 t - (Real.log (↑(PolymerFolding.pairingD R) : ℝ) + t * Real.log (4 * PolymerFolding.pairingB R * Real.exp 1 / t) + 2 * ((↑(Fintype.card α) : ℝ) / (4 * PolymerFolding.pairingB R)) ^ (3 / 2) * t ^ (3 / 2) + PolymerFolding.c3Const R * t ^ 2)) =O[nhdsWithin 0 (Set.Ioi 0)] fun (t : ℝ) => t ^ (9 / 4) * Real.log (1 / t) ^ 3) ∧ ((fun (t : ℝ) => PolymerFolding.G_fold R 4 t - (Real.log (↑(PolymerFolding.pairingD R) : ℝ) + t * Real.log (4 * PolymerFolding.pairingB R * Real.exp 1 / t) + PolymerFolding.c4Const R * t ^ 2)) =O[nhdsWithin 0 (Set.Ioi 0)] fun (t : ℝ) => t ^ (9 / 4) * Real.log (1 / t) ^ 3) ∧ (∀ l ≥ 5, (fun (t : ℝ) => PolymerFolding.G_fold R l t - (Real.log (↑(PolymerFolding.pairingD R) : ℝ) + t * Real.log (4 * PolymerFolding.pairingB R * Real.exp 1 / t) + PolymerFolding.cStemConst R * t ^ 2)) =O[nhdsWithin 0 (Set.Ioi 0)] fun (t : ℝ) => t ^ (9 / 4) * Real.log (1 / t) ^ 3) ∧ PolymerFolding.cStemConst PolymerFolding.R_WC = 1 / 18 ∧ PolymerFolding.cStemConst PolymerFolding.R_wobble = -920 / 6517)"
+    },
+    {
+      "name": "PolymerFolding.dna_specializations",
+      "statement": "PolymerFolding.adjacency PolymerFolding.R_WC ^ 2 = 1 ∧ PolymerFolding.pairingD PolymerFolding.R_WC = 4 ∧ PolymerFolding.pairingB PolymerFolding.R_WC = 3 / 2 ∧ PolymerFolding.c3Const PolymerFolding.R_WC = -23 / 18 ∧ PolymerFolding.c4Const PolymerFolding.R_WC = 17 / 18 ∧ PolymerFolding.cStemConst PolymerFolding.R_WC = 1 / 18 ∧ Filter.Tendsto (PolymerFolding.G_fold PolymerFolding.R_WC 3) (nhdsWithin 0 (Set.Ioi 0)) (nhds (Real.log 4)) ∧ ((fun (t : ℝ) => PolymerFolding.G_fold PolymerFolding.R_WC 1 t - (Real.log 4 + 2 * t * Real.log (2 * Real.exp 1 / t))) =O[nhdsWithin 0 (Set.Ioi 0)] fun (t : ℝ) => t ^ 2 * Real.log (1 / t)) ∧ ((fun (t : ℝ) => PolymerFolding.G_fold PolymerFolding.R_WC 2 t - (Real.log 4 + t * Real.log (14 * Real.exp 1 / t))) =O[nhdsWithin 0 (Set.Ioi 0)] fun (t : ℝ) => t ^ 2 * Real.log (1 / t)) ∧ (PolymerFolding.adjacency PolymerFolding.R_wobble).rank = 4 ∧ PolymerFolding.pairingD PolymerFolding.R_wobble = 6 ∧ PolymerFolding.pairingB PolymerFolding.R_wobble = 7 / 6 ∧ PolymerFolding.c3Const PolymerFolding.R_wobble = -19388 / 6517 ∧ PolymerFolding.c4Const PolymerFolding.R_wobble = 8656 / 6517 ∧ PolymerFolding.cStemConst PolymerFolding.R_wobble = -920 / 6517 ∧ Filter.Tendsto (PolymerFolding.G_fold PolymerFolding.R_wobble 3) (nhdsWithin 0 (Set.Ioi 0)) (nhds (Real.log 6)) ∧ ((fun (t : ℝ) => PolymerFolding.G_fold PolymerFolding.R_wobble 1 t - (Real.log 6 + 2 * t * Real.log (2 * Real.exp 1 / t))) =O[nhdsWithin 0 (Set.Ioi 0)] fun (t : ℝ) => t ^ 2 * Real.log (1 / t)) ∧ (fun (t : ℝ) => PolymerFolding.G_fold PolymerFolding.R_wobble 2 t - (Real.log 6 + t * Real.log (38 / 3 * Real.exp 1 / t))) =O[nhdsWithin 0 (Set.Ioi 0)] fun (t : ℝ) => t ^ 2 * Real.log (1 / t)",
+      "statement_sha256": "7601b208a762cfacd0f201e413e7e5a56ea383581e8d72463387046fe09c551c"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "PolymerFolding.graph_classes",
+      "statement": "∀ {α : Type u} [inst : Fintype α],\n  2 ≤ Fintype.card α →\n    ∀ (R : α → α → Prop) [inst_1 : DecidableRel R],\n      (∀ (x y : α), R x y → R y x) →\n        (∃ (x : α) (y : α), R x y) →\n          have full := ∀ (x y : α), R x y;\n          have clique := ∃ (S : Finset α), S.Nonempty ∧ S ≠ Finset.univ ∧ ∀ (x y : α), R x y ↔ x ∈ S ∧ y ∈ S;\n          have gap := 2 ≤ (PolymerFolding.adjacency R).rank;\n          1 ≤ PolymerFolding.pairingD R ∧ 0 ≤ PolymerFolding.pairingB R ∧ 0 < PolymerFolding.spectralRadiusSq R ∧ ((PolymerFolding.adjacency R).rank = 1 ↔ PolymerFolding.spectralRadiusSq R = ↑(PolymerFolding.pairingD R)) ∧ (full ∨ clique ∨ gap) ∧ ¬(full ∧ clique) ∧ ¬(full ∧ gap) ∧ ¬(clique ∧ gap) ∧ (full ↔ PolymerFolding.pairingB R = 0) ∧ (clique ↔ 0 < PolymerFolding.pairingB R ∧ PolymerFolding.spectralRadiusSq R = ↑(PolymerFolding.pairingD R)) ∧ ((PolymerFolding.adjacency R).rank = 1 ↔ full ∨ clique) ∧ (gap ↔ 0 < PolymerFolding.spectralRadiusSq R ∧ PolymerFolding.spectralRadiusSq R < ↑(PolymerFolding.pairingD R)) ∧ (gap → 0 < PolymerFolding.pairingB R) ∧ ((∀ (x : α), ¬R x x) → gap)",
+      "statement_sha256": "a6e53fecfa6058339781f3c1905f0eda8615226816f160dbdb8cb815f94eb4e6",
+      "statement_typed": "∀ {α : Type u} [inst : Fintype α],\n  2 ≤ Fintype.card α →\n    ∀ (R : α → α → Prop) [inst_1 : DecidableRel R],\n      (∀ (x y : α), R x y → R y x) →\n        (∃ (x : α) (y : α), R x y) →\n          have full := ∀ (x y : α), R x y;\n          have clique := ∃ (S : Finset α), S.Nonempty ∧ S ≠ Finset.univ ∧ ∀ (x y : α), R x y ↔ x ∈ S ∧ y ∈ S;\n          have gap := 2 ≤ (PolymerFolding.adjacency R).rank;\n          1 ≤ PolymerFolding.pairingD R ∧ 0 ≤ PolymerFolding.pairingB R ∧ 0 < PolymerFolding.spectralRadiusSq R ∧ ((PolymerFolding.adjacency R).rank = 1 ↔ PolymerFolding.spectralRadiusSq R = (↑(PolymerFolding.pairingD R) : ℝ)) ∧ (full ∨ clique ∨ gap) ∧ ¬(full ∧ clique) ∧ ¬(full ∧ gap) ∧ ¬(clique ∧ gap) ∧ (full ↔ PolymerFolding.pairingB R = 0) ∧ (clique ↔ 0 < PolymerFolding.pairingB R ∧ PolymerFolding.spectralRadiusSq R = (↑(PolymerFolding.pairingD R) : ℝ)) ∧ ((PolymerFolding.adjacency R).rank = 1 ↔ full ∨ clique) ∧ (gap ↔ 0 < PolymerFolding.spectralRadiusSq R ∧ PolymerFolding.spectralRadiusSq R < (↑(PolymerFolding.pairingD R) : ℝ)) ∧ (gap → 0 < PolymerFolding.pairingB R) ∧ ((∀ (x : α), ¬R x x) → gap)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "PolymerFolding.involutive_coefficients",
+      "statement": "∀ {α : Type u} [inst : Fintype α],\n  2 ≤ Fintype.card α →\n    ∀ (R : α → α → Prop) [inst_1 : DecidableRel R],\n      (∀ (x y : α), R x y → R y x) →\n        (∃ (x : α) (y : α), R x y) →\n          PolymerFolding.adjacency R ^ 2 = 1 →\n            have q := ↑(Fintype.card α);\n            (PolymerFolding.adjacency R).rank = Fintype.card α ∧ (∀ (x : α), PolymerFolding.degree R x = 1) ∧ PolymerFolding.pairingD R = Fintype.card α ∧ PolymerFolding.pairingB R = (q - 1) / 2 ∧ PolymerFolding.pairingS R = q ^ 2 ∧ PolymerFolding.cStemConst R = (q ^ 2 - 4 * q + 2) / (4 * (q - 1) ^ 2) ∧ PolymerFolding.c4Const R = (3 * q ^ 2 - 4 * q + 2) / (4 * (q - 1) ^ 2) ∧ 0 < PolymerFolding.c4Const R ∧ PolymerFolding.c3Const R = -(5 * q ^ 3 + 20 * q ^ 2 - 24 * q + 8) / (16 * (q - 1) ^ 3) ∧ PolymerFolding.c3Const R < 0 ∧ (PolymerFolding.cStemConst R < 0 ↔ Fintype.card α = 2 ∨ Fintype.card α = 3) ∧ (0 < PolymerFolding.cStemConst R ↔ 4 ≤ Fintype.card α)",
+      "statement_sha256": "2d07b456726ec42c7b6f200f88268dac32ca0b87604fbfc14abf4c64e55f9195",
+      "statement_typed": "∀ {α : Type u} [inst : Fintype α],\n  2 ≤ Fintype.card α →\n    ∀ (R : α → α → Prop) [inst_1 : DecidableRel R],\n      (∀ (x y : α), R x y → R y x) →\n        (∃ (x : α) (y : α), R x y) →\n          PolymerFolding.adjacency R ^ 2 = 1 →\n            have q := (↑(Fintype.card α) : ℝ);\n            (PolymerFolding.adjacency R).rank = Fintype.card α ∧ (∀ (x : α), PolymerFolding.degree R x = 1) ∧ PolymerFolding.pairingD R = Fintype.card α ∧ PolymerFolding.pairingB R = (q - 1) / 2 ∧ PolymerFolding.pairingS R = q ^ 2 ∧ PolymerFolding.cStemConst R = (q ^ 2 - 4 * q + 2) / (4 * (q - 1) ^ 2) ∧ PolymerFolding.c4Const R = (3 * q ^ 2 - 4 * q + 2) / (4 * (q - 1) ^ 2) ∧ 0 < PolymerFolding.c4Const R ∧ PolymerFolding.c3Const R = -(5 * q ^ 3 + 20 * q ^ 2 - 24 * q + 8) / (16 * (q - 1) ^ 3) ∧ PolymerFolding.c3Const R < 0 ∧ (PolymerFolding.cStemConst R < 0 ↔ Fintype.card α = 2 ∨ Fintype.card α = 3) ∧ (0 < PolymerFolding.cStemConst R ↔ 4 ≤ Fintype.card α)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "PolymerFolding.jump_criterion",
+      "statement": "∀ {α : Type u} [inst : Fintype α], 2 ≤ Fintype.card α → ∀ (R : α → α → Prop) [inst_1 : DecidableRel R], (∀ (x y : α), R x y → R y x) → (∃ (x : α) (y : α), R x y) → 0 < PolymerFolding.pairingB R → ∃ (g : ℝ), Filter.Tendsto (PolymerFolding.G_fold R 0) (nhdsWithin 0 (Set.Ioi 0)) (nhds g) ∧ (Real.log ↑(PolymerFolding.pairingD R) < g ↔ 2 ≤ (PolymerFolding.adjacency R).rank) ∧ (2 ≤ (PolymerFolding.adjacency R).rank → 1 / 2 * Real.log (2 * ↑(PolymerFolding.pairingD R) ^ 2 - (PolymerFolding.adjacency R ^ 4).trace) ≤ g ∧ Real.log ↑(PolymerFolding.pairingD R) < 1 / 2 * Real.log (2 * ↑(PolymerFolding.pairingD R) ^ 2 - (PolymerFolding.adjacency R ^ 4).trace))",
+      "statement_sha256": "a417e8e81c305296567b2218498f51bb0a84efed0e7b60831eb26fb42a677b2c",
+      "statement_typed": "∀ {α : Type u} [inst : Fintype α], 2 ≤ Fintype.card α → ∀ (R : α → α → Prop) [inst_1 : DecidableRel R], (∀ (x y : α), R x y → R y x) → (∃ (x : α) (y : α), R x y) → 0 < PolymerFolding.pairingB R → ∃ (g : ℝ), Filter.Tendsto (PolymerFolding.G_fold R 0) (nhdsWithin 0 (Set.Ioi 0)) (nhds g) ∧ (Real.log (↑(PolymerFolding.pairingD R) : ℝ) < g ↔ 2 ≤ (PolymerFolding.adjacency R).rank) ∧ (2 ≤ (PolymerFolding.adjacency R).rank → 1 / 2 * Real.log (2 * (↑(PolymerFolding.pairingD R) : ℝ) ^ 2 - (PolymerFolding.adjacency R ^ 4).trace) ≤ g ∧ Real.log (↑(PolymerFolding.pairingD R) : ℝ) < 1 / 2 * Real.log (2 * (↑(PolymerFolding.pairingD R) : ℝ) ^ 2 - (PolymerFolding.adjacency R ^ 4).trace))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "PolymerFolding.rate_properties",
+      "statement": "∀ {α : Type u} [inst : Fintype α], 2 ≤ Fintype.card α → ∀ (R : α → α → Prop) [inst_1 : DecidableRel R], (∀ (x y : α), R x y → R y x) → (∃ (x : α) (y : α), R x y) → ∀ (l : ℕ), (∀ (m s : ℕ) (w : Fin (2 * m + s) → α), (∃ (M : Finset (Fin (2 * m + s) × Fin (2 * m + s))), PolymerFolding.IsFold R l w M ∧ 2 * m + s - 2 * M.card ≤ s) ↔ ∃ (M : Finset (Fin (2 * m + s) × Fin (2 * m + s))), PolymerFolding.IsFold R l w M ∧ M.card = m) ∧ (∀ (t : ℝ), 0 < t → Filter.Tendsto (fun (m : ℕ) => (↑m)⁻¹ * Real.log ↑(PolymerFolding.N_fold R l m ⌊t * ↑m⌋₊)) Filter.atTop (nhds (PolymerFolding.G_fold R l t)) ∧ PolymerFolding.G_fold R l t = sSup ((fun (m : ℕ) => (↑m)⁻¹ * Real.log ↑(PolymerFolding.N_fold R l m ⌊t * ↑m⌋₊)) '' Set.Ici (max 1 ⌈↑l / t⌉₊)) ∧ PolymerFolding.G_fold R l t ∈ Set.Icc (Real.log ↑(PolymerFolding.pairingD R)) ((2 + t) * Real.log ↑(Fintype.card α))) ∧ MonotoneOn (PolymerFolding.G_fold R l) (Set.Ioi 0) ∧ ConcaveOn ℝ (Set.Ioi 0) (PolymerFolding.G_fold R l) ∧ ContinuousOn (PolymerFolding.G_fold R l) (Set.Ioi 0) ∧ ∃ g ∈ Set.Icc (Real.log ↑(PolymerFolding.pairingD R)) (2 * Real.log ↑(Fintype.card α)), Filter.Tendsto (PolymerFolding.G_fold R l) (nhdsWithin 0 (Set.Ioi 0)) (nhds g)",
+      "statement_sha256": "4ddea2ee554b8a00896078b8e894a524a0eec7430a5ced9f9c6bfef9ff0063d9",
+      "statement_typed": "∀ {α : Type u} [inst : Fintype α], 2 ≤ Fintype.card α → ∀ (R : α → α → Prop) [inst_1 : DecidableRel R], (∀ (x y : α), R x y → R y x) → (∃ (x : α) (y : α), R x y) → ∀ (l : ℕ), (∀ (m s : ℕ) (w : Fin (2 * m + s) → α), (∃ (M : Finset (Fin (2 * m + s) × Fin (2 * m + s))), PolymerFolding.IsFold R l w M ∧ 2 * m + s - 2 * M.card ≤ s) ↔ ∃ (M : Finset (Fin (2 * m + s) × Fin (2 * m + s))), PolymerFolding.IsFold R l w M ∧ M.card = m) ∧ (∀ (t : ℝ), 0 < t → Filter.Tendsto (fun (m : ℕ) => (↑m : ℝ)⁻¹ * Real.log (↑(PolymerFolding.N_fold R l m ⌊t * (↑m : ℝ)⌋₊) : ℝ)) Filter.atTop (nhds (PolymerFolding.G_fold R l t)) ∧ PolymerFolding.G_fold R l t = sSup ((fun (m : ℕ) => (↑m : ℝ)⁻¹ * Real.log (↑(PolymerFolding.N_fold R l m ⌊t * (↑m : ℝ)⌋₊) : ℝ)) '' Set.Ici (max 1 ⌈(↑l : ℝ) / t⌉₊)) ∧ PolymerFolding.G_fold R l t ∈ Set.Icc (Real.log (↑(PolymerFolding.pairingD R) : ℝ)) ((2 + t) * Real.log (↑(Fintype.card α) : ℝ))) ∧ MonotoneOn (PolymerFolding.G_fold R l) (Set.Ioi 0) ∧ ConcaveOn ℝ (Set.Ioi 0) (PolymerFolding.G_fold R l) ∧ ContinuousOn (PolymerFolding.G_fold R l) (Set.Ioi 0) ∧ ∃ g ∈ Set.Icc (Real.log (↑(PolymerFolding.pairingD R) : ℝ)) (2 * Real.log (↑(Fintype.card α) : ℝ)), Filter.Tendsto (PolymerFolding.G_fold R l) (nhdsWithin 0 (Set.Ioi 0)) (nhds g)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "PolymerFolding.resolvent_invariants",
+      "statement": "∀ {α : Type u} [inst : Fintype α],\n  2 ≤ Fintype.card α →\n    ∀ (R : α → α → Prop) [inst_1 : DecidableRel R],\n      (∀ (x y : α), R x y → R y x) →\n        (∃ (x : α) (y : α), R x y) →\n          2 ≤ (PolymerFolding.adjacency R).rank →\n            have A := PolymerFolding.adjacency R;\n            have N := (Matrix.of fun (x x_1 : α) => 1) - A;\n            have L := fun (X : Matrix α α ℝ) => X - (↑(PolymerFolding.pairingD R))⁻¹ • (A * X * A);\n            Function.Bijective L ∧ (∀ (X Y : Matrix α α ℝ), (X.transpose * L Y).trace = ((L X).transpose * Y).trace) ∧ (∀ (X : Matrix α α ℝ), X ≠ 0 → 0 < (X.transpose * L X).trace) ∧ HasSum (fun (d : ℕ) => (N * A ^ d * N * A ^ d).trace / ↑(PolymerFolding.pairingD R) ^ d) (PolymerFolding.pairingS R) ∧ 0 < PolymerFolding.pairingS R ∧ (∃ (a : ℚ), PolymerFolding.pairingS R = ↑a) ∧ (∃ (a : ℚ), PolymerFolding.g₂ R = ↑a) ∧ (∃ (a : ℚ), PolymerFolding.r₂ R = ↑a) ∧ (∃ (a : ℚ), PolymerFolding.kappa R = ↑a) ∧ (∃ (a : ℚ), PolymerFolding.cStemConst R = ↑a) ∧ (∃ (a : ℚ), PolymerFolding.c3Const R = ↑a) ∧ ∃ (a : ℚ), PolymerFolding.c4Const R = ↑a",
+      "statement_sha256": "73966ab3e8e700adcf07f3aee50b8124f10dcbf569d023d06909bc582947e594",
+      "statement_typed": "∀ {α : Type u} [inst : Fintype α],\n  2 ≤ Fintype.card α →\n    ∀ (R : α → α → Prop) [inst_1 : DecidableRel R],\n      (∀ (x y : α), R x y → R y x) →\n        (∃ (x : α) (y : α), R x y) →\n          2 ≤ (PolymerFolding.adjacency R).rank →\n            have A := PolymerFolding.adjacency R;\n            have N := ((Matrix.of : (α → α → ℝ) → Matrix α α ℝ) fun (x x_1 : α) => 1) - A;\n            have L := fun (X : Matrix α α ℝ) => X - (↑(PolymerFolding.pairingD R) : ℝ)⁻¹ • (A * X * A);\n            Function.Bijective L ∧ (∀ (X Y : Matrix α α ℝ), (X.transpose * L Y).trace = ((L X).transpose * Y).trace) ∧ (∀ (X : Matrix α α ℝ), X ≠ 0 → 0 < (X.transpose * L X).trace) ∧ HasSum (fun (d : ℕ) => (N * A ^ d * N * A ^ d).trace / (↑(PolymerFolding.pairingD R) : ℝ) ^ d) (PolymerFolding.pairingS R) ∧ 0 < PolymerFolding.pairingS R ∧ (∃ (a : ℚ), PolymerFolding.pairingS R = (↑a : ℝ)) ∧ (∃ (a : ℚ), PolymerFolding.g₂ R = (↑a : ℝ)) ∧ (∃ (a : ℚ), PolymerFolding.r₂ R = (↑a : ℝ)) ∧ (∃ (a : ℚ), PolymerFolding.kappa R = (↑a : ℝ)) ∧ (∃ (a : ℚ), PolymerFolding.cStemConst R = (↑a : ℝ)) ∧ (∃ (a : ℚ), PolymerFolding.c3Const R = (↑a : ℝ)) ∧ ∃ (a : ℚ), PolymerFolding.c4Const R = (↑a : ℝ)"
+    }
+  ]
+}

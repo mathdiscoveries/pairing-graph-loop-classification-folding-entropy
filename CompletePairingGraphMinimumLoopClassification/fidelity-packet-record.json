@@ -1,0 +1,273 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "84718835668ea42282a35d9d824571095fe5490fcc6f3040011057c5b7296fe3",
+    "lake-manifest.json": "6e9be20e61b19e189d7ecdd18a1004d7ac50efeff4e81574723ab4dbfbebb52e",
+    "lakefile.toml": "c1b88b828b87f1af1694027f9cca7cd81445bd9fa84e50c1021499af5c909c9a",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "ebbf68c4dff6a79b84a0962908c8940251cca75bf0485251678b2836e2a7b54c",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "PolymerFolding.G_fold",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PolymerFolding.G_fold",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PolymerFolding.N_fold",
+        "details": [
+          "Nat.card"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PolymerFolding.blowUp_law",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PolymerFolding.blowUp_law",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PolymerFolding.c3Const",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PolymerFolding.c4Const",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PolymerFolding.cStemConst",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PolymerFolding.clique_rate",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PolymerFolding.clique_rate",
+        "details": [
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PolymerFolding.complete_simple_coefficients",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PolymerFolding.complete_simple_coefficients",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PolymerFolding.dna_folding_entropy_rate_loop_trichotomy",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real",
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PolymerFolding.dna_folding_entropy_rate_loop_trichotomy",
+        "details": [
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PolymerFolding.dna_specializations",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PolymerFolding.dna_specializations",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PolymerFolding.g₂",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PolymerFolding.involutive_coefficients",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PolymerFolding.jump_criterion",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PolymerFolding.jump_criterion",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PolymerFolding.pairingB",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PolymerFolding.pairingS",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PolymerFolding.pairingS",
+        "details": [
+          "Function.invFun"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PolymerFolding.rate_properties",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real",
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PolymerFolding.rate_properties",
+        "details": [
+          "Real.log",
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PolymerFolding.rate_properties",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PolymerFolding.resolvent_invariants",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real",
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PolymerFolding.r₂",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PolymerFolding.spectralRadiusSq",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "PolymerFolding.blowUp_law": "∃ (α : Type u) (inst : Fintype α) (_ : 2 ≤ Fintype.card α) (R : α → α → Prop) (inst : DecidableRel R) (_ : ∀ (x y : α), R x y → R y x) (_ : ∃ (x : α) (y : α), R x y) (r : ℕ) (_ : 1 ≤ r), True",
+      "PolymerFolding.clique_rate": "∃ (α : Type u) (inst : Fintype α) (_ : 2 ≤ Fintype.card α) (R : α → α → Prop) (inst_1 : DecidableRel R) (_ : ∀ (x y : α), R x y → R y x) (_ : ∃ (x : α) (y : α), R x y) (S : Finset α) (_ : S.Nonempty) (_ : S ≠ Finset.univ) (_ : ∀ (x y : α), R x y ↔ x ∈ S ∧ y ∈ S), True",
+      "PolymerFolding.complete_simple_coefficients": "∃ (α : Type u) (inst : Fintype α) (_ : 2 ≤ Fintype.card α) (R : α → α → Prop) (inst : DecidableRel R) (_ : ∀ (x y : α), R x y → R y x) (_ : ∃ (x : α) (y : α), R x y) (_ : ∀ (x y : α), R x y ↔ x ≠ y), True",
+      "PolymerFolding.dna_folding_entropy_rate_loop_trichotomy": "∃ (α : Type u) (inst : Fintype α) (_ : 2 ≤ Fintype.card α) (R : α → α → Prop) (inst : DecidableRel R) (_ : ∀ (x y : α), R x y → R y x) (_ : ∃ (x : α) (y : α), R x y), True",
+      "PolymerFolding.dna_specializations": "True",
+      "PolymerFolding.graph_classes": "∃ (α : Type u) (inst : Fintype α) (_ : 2 ≤ Fintype.card α) (R : α → α → Prop) (inst : DecidableRel R) (_ : ∀ (x y : α), R x y → R y x) (_ : ∃ (x : α) (y : α), R x y), True",
+      "PolymerFolding.involutive_coefficients": "∃ (α : Type u) (inst : Fintype α) (_ : 2 ≤ Fintype.card α) (R : α → α → Prop) (inst_1 : DecidableRel R) (_ : ∀ (x y : α), R x y → R y x) (_ : ∃ (x : α) (y : α), R x y) (_ : PolymerFolding.adjacency R ^ 2 = 1), True",
+      "PolymerFolding.jump_criterion": "∃ (α : Type u) (inst : Fintype α) (_ : 2 ≤ Fintype.card α) (R : α → α → Prop) (inst_1 : DecidableRel R) (_ : ∀ (x y : α), R x y → R y x) (_ : ∃ (x : α) (y : α), R x y) (_ : 0 < PolymerFolding.pairingB R), True",
+      "PolymerFolding.rate_properties": "∃ (α : Type u) (inst : Fintype α) (_ : 2 ≤ Fintype.card α) (R : α → α → Prop) (inst : DecidableRel R) (_ : ∀ (x y : α), R x y → R y x) (_ : ∃ (x : α) (y : α), R x y) (l : ℕ), True",
+      "PolymerFolding.resolvent_invariants": "∃ (α : Type u) (inst : Fintype α) (_ : 2 ≤ Fintype.card α) (R : α → α → Prop) (inst_1 : DecidableRel R) (_ : ∀ (x y : α), R x y → R y x) (_ : ∃ (x : α) (y : α), R x y) (_ : 2 ≤ (PolymerFolding.adjacency R).rank), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "PolymerFolding.blowUp_law": "fa114866041d5a277ef6b62980e0cab46c9f616c6bb735812ad8731cc6416378",
+      "PolymerFolding.clique_rate": "c6e6fc70cf99ab96d533a6c847a9c10f9e4dda551e45f380ae831bab9130e968",
+      "PolymerFolding.complete_simple_coefficients": "d79cca58be66fe466f0f2c22e4afc834b29a0cbdef62b0779ae80efdf8b990d2",
+      "PolymerFolding.dna_folding_entropy_rate_loop_trichotomy": "cd85586593d149b9e52b0c15041d69301c3f0da0f6cdcebf04341e6cde9a70eb",
+      "PolymerFolding.dna_specializations": "7601b208a762cfacd0f201e413e7e5a56ea383581e8d72463387046fe09c551c",
+      "PolymerFolding.graph_classes": "a6e53fecfa6058339781f3c1905f0eda8615226816f160dbdb8cb815f94eb4e6",
+      "PolymerFolding.involutive_coefficients": "2d07b456726ec42c7b6f200f88268dac32ca0b87604fbfc14abf4c64e55f9195",
+      "PolymerFolding.jump_criterion": "a417e8e81c305296567b2218498f51bb0a84efed0e7b60831eb26fb42a677b2c",
+      "PolymerFolding.rate_properties": "4ddea2ee554b8a00896078b8e894a524a0eec7430a5ced9f9c6bfef9ff0063d9",
+      "PolymerFolding.resolvent_invariants": "73966ab3e8e700adcf07f3aee50b8124f10dcbf569d023d06909bc582947e594"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "CompletePairingGraphMinimumLoopClassification"
+}

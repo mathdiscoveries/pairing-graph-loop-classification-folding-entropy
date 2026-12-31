@@ -1,0 +1,78 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
+  "files": [
+    {
+      "path": ".zenodo.json",
+      "source_sha256": "eca65693e679fed2f582b6ca18c5cb68c6d9b8c656b6cf6390c4c0529087ba4a",
+      "source_lines": 119,
+      "reader_sha256": "4458f85b72f36d90be7ec709d2bb514a4a8752e9c696912e9e41365267612d87",
+      "reader_lines": 154,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "CITATION.cff",
+      "source_sha256": "d0e63da0e2c8ae482000e2735a58fcf14a15e8c5431a19a01d874ee87fa91cca",
+      "source_lines": 10,
+      "reader_sha256": "f1ffc05da71f27a9cedc91223a15971d1cf5728c03293261e670e67c977cc442",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "CompletePairingGraphMinimumLoopClassification/fidelity-packet-record.json",
+      "source_sha256": "2921b1fcb76e87abb6e7dc8c7936d0a16efb58abbdc2c8acd49c83da4ee5ef68",
+      "source_lines": 278,
+      "reader_sha256": "ef094dc32a185325903287a01970df62db62f2b780e8b944022f489906b702b7",
+      "reader_lines": 273,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "CompletePairingGraphMinimumLoopClassification/fidelity.json",
+      "source_sha256": "faae5971774d52f06f862a80cd4af935d4908d10d24d875a252c69d31f16fec1",
+      "source_lines": 485,
+      "reader_sha256": "7feceec8396dc50ba9d35ef0066fa0bd4e4acfab1ba10692ac5677e041b8425a",
+      "reader_lines": 467,
+      "summary": "standalone reader metadata export; reader prose normalized"
+    },
+    {
+      "path": "CompletePairingGraphMinimumLoopClassification/receipt.json",
+      "source_sha256": "da55ac317866a433917870195ba78acf33348bb7f2482f250ceb1c6ed5c0dd5c",
+      "source_lines": 6323,
+      "reader_sha256": "7c0f77a6c6b37eaf2d7bf79a9440547576b212c8019844fe612d978735f6b580",
+      "reader_lines": 5889,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "3d51affbee39f40437db6ebee65f26fea16c3dfd341c132204135f767f6e2c07",
+      "source_lines": 72,
+      "reader_sha256": "a57c53e9ed33bb2d39bde3c127455819f93fcb52e5df0aabd5640502f3021ca0",
+      "reader_lines": 74,
+      "summary": "reader prose normalized; reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "76cb43a51dd6d797b47b758721c43529c1386f7ba16c61089df488b699710f53",
+      "source_lines": 346,
+      "reader_sha256": "9f1593b52d67f21b36081cf77f4824cf483e8f874697e33c5b4969dd52da7ca6",
+      "reader_lines": 346,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "sources/litsearch.md",
+      "source_sha256": "4602cb7acea4207756b350bf1c01bc9a056b306557f842a7ac5e6470226e73d4",
+      "source_lines": 93,
+      "reader_sha256": "d38fef295fe17c9e50c71d900e42e5952aede9be2294d36f7a2ce114128e6532",
+      "reader_lines": 95,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "sources/proof.md",
+      "source_sha256": "a0771dd0c39502d651ac479fed97d368a70eaa93986c84e130a4458467048d81",
+      "source_lines": 471,
+      "reader_sha256": "cbb808415b6d4fe8035379848e5ea223fd7543cfe1943461c0cbebe6e5c52ba2",
+      "reader_lines": 471,
+      "summary": "reader prose normalized"
+    }
+  ]
+}
