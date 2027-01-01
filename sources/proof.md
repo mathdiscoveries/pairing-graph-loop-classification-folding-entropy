@@ -65,7 +65,7 @@ Since $D \ge 1$, we have $\lambda_1 \ne 0$, and equality $\rho(A)^2 = D$ holds i
     - If $t = \frac{2(q - k)}{k}$, then $r := 2m + \ell$ satisfies $r / n = \frac{k}{q} + O(1/m)$, so Stirling's formula gives $\frac{1}{m}\log a_{2m + \ell} \to \frac{2 + t}{1} \big(\frac{k}{q}\log q + \frac{q-k}{q}\log q\big) = (2 + t)\log q$, while $N_{\ell, R}(m, s) \le q^n$, so $G_{\ell, R}(t) = (2 + t)\log q$.
     - If $0 < t < \frac{2(q - k)}{k}$, then for every $2m \le r < n$,
       $$\frac{a_{r+1}}{a_r} = \frac{n - r}{r + 1}\cdot\frac{k}{q - k} \le \frac{s}{2m}\cdot\frac{k}{q - k} \le \frac{t k}{2(q - k)} < 1,$$
-      so $a_r$ is strictly decreasing for $r \ge 2m$. Thus $a_{2m + \ell} \le N_{\ell, R}(m, s) \le (s + 1) a_{2m}$. Moreover,
+      so $a_r$ is strictly decreasing for $r \ge 2m$. Thus $a_{2m + \ell} \le N_{\ell, R}(m, s) \le (s + 1) a_{2m}$. Moreover, since $\frac{a_{2m + j}}{a_{2m + j + 1}} = \frac{2m + j + 1}{s - j} \cdot \frac{q - k}{k}$ with $2m + j + 1 \le n$, $s - j \ge 1$, and $\frac{q - k}{k} \le q - 1 < q$ for every $0 \le j < \ell$ (when $s \ge \ell$; the empty product is $1$ at $\ell = 0$),
       $$\frac{a_{2m}}{a_{2m + \ell}} = \prod_{j=0}^{\ell - 1} \left(\frac{2m + j + 1}{s - j} \cdot \frac{q - k}{k}\right) \le (n q)^\ell \qquad (\text{for } s \ge \ell),$$
       whose logarithm divided by $m$ vanishes as $m \to \infty$. By Stirling's formula applied to $a_{2m} = \binom{2m + s}{2m} k^{2m} (q - k)^s$ with $s / m \to t$,
       $$G_{\ell, R}(t) = \lim_{m \to \infty} \frac{1}{m}\log a_{2m} = 2\log k + t\log(q - k) + (2 + t)\log(2 + t) - 2\log 2 - t\log t.$$

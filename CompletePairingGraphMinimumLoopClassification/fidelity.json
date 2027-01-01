@@ -1,19 +1,19 @@
 {
   "schema_version": 2,
+  "sources_sha256": "1acf3b5e5daa985e06c18bde192d0f2691ed962d0af7161bdeb2e0fde3bf10a9",
   "discipline": "math-bio",
-  "sources_sha256": "0e093d9602fc66ebe1d1b0bdb92035496f3db31ad8a4cd29e7f481ef4d622da3",
   "verdict": "PASS",
   "blocking_reds": 0,
   "scope": {
     "axiom_reports": 537,
     "compared_theorems": 10,
     "supporting": 527,
-    "note": "CompletePairingGraphMinimumLoopClassification/Verify.lean runs #print axioms on 537 declarations: the 10 library theorems that prove the statements compared in Challenge.lean and 527 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+    "note": "CompletePairingGraphMinimumLoopClassification/Verify.lean runs #print axioms on 537 declarations: the 10 library theorems that prove the statements compared in Challenge.lean and 527 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. A declaration without a query of its own is covered only where a queried declaration depends on it."
   },
   "claims": [
     {
       "id": "C1",
-      "informal_statement": "> Complete [$b = 0$] and rank-1 clique graphs [$b > 0$ and $\\rho(A)^2 = D$] erase all loop dependence, whereas every rank >= 2 graph [$0 < \\rho(A)^2 < D$] obeys a six-regime law: a zero-gap jump at l=0, slope doubling at l=1, a leading shift at l=2, and exact [...] quadratic terms for l=3, 4, >= 5 (including DNA constants 1/18 and -920/6517).\n>\n> [...] for every rank >= 2 graph [$0 < \\rho(A)^2 < D$], a complete six-regime small-gap folding entropy law across all minimum hairpin loops l >= 0 [...]\n>\n> **Class I ([...] $b = 0$).** For every integer $\\ell \\ge 0$ and every real $t > 0$,\n> $$G_{\\ell, R}(t) = (2 + t)\\log q.$$. [Theorem context: For a nonempty symmetric pairing relation on a finite alphabet of size at least two the rate exists for each positive density. The rank-one formulas are independent of minimum loop length. In rank at least two the small-gap law has six regimes.]",
+      "informal_statement": "Complete [$b = 0$] and rank-1 clique graphs [$b > 0$ and $\\rho(A)^2 = D$] erase all loop dependence, whereas every rank >= 2 graph [$0 < \\rho(A)^2 < D$] obeys a six-regime law: a zero-gap jump at l=0, slope doubling at l=1, a leading shift at l=2, and exact [...] quadratic terms for l=3, 4, >= 5 (including DNA constants 1/18 and -920/6517).\n>\n> [...] for every rank >= 2 graph [$0 < \\rho(A)^2 < D$], a complete six-regime small-gap folding entropy law across all minimum hairpin loops l >= 0 [...]\n>\n> **Class I ([...] $b = 0$).** For every integer $\\ell \\ge 0$ and every real $t > 0$,\n> $$G_{\\ell, R}(t) = (2 + t)\\log q.$$. [Theorem context: For a nonempty symmetric pairing relation on a finite alphabet of size at least two the rate exists for each positive density. The rank-one formulas are independent of minimum loop length. In rank at least two the small-gap law has six regimes.]",
       "lean_theorem": "PolymerFolding.dna_folding_entropy_rate_loop_trichotomy",
       "lean_statement_sha256": "cd85586593d149b9e52b0c15041d69301c3f0da0f6cdcebf04341e6cde9a70eb",
       "fidelity": "exact",
@@ -21,7 +21,7 @@
       "is_main": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "PolymerFolding.Sanity.dna_folding_entropy_rate_loop_trichotomy_nonvacuous",
-      "justification": "PolymerFolding.dna_folding_entropy_rate_loop_trichotomy in Challenge.lean (proved in CompletePairingGraphMinimumLoopClassification/Final.lean using PolymerFolding.complete_rate in CompletePairingGraphMinimumLoopClassification/CliqueRate.lean and PolymerFolding.endpoint_classification in CompletePairingGraphMinimumLoopClassification/Main.lean) establishes limit existence for all l : ℕ and 0 < t, the exact Class I rate (2 + t) * Real.log (Fintype.card α) under PolymerFolding.pairingB R = 0, loop independence and the piecewise formula under 0 < PolymerFolding.pairingB R ∧ PolymerFolding.spectralRadiusSq R = PolymerFolding.pairingD R, and the six-regime small-gap law together with PolymerFolding.cStemConst PolymerFolding.R_WC = 1 / 18 and PolymerFolding.cStemConst PolymerFolding.R_wobble = -920 / 6517 under 0 < PolymerFolding.spectralRadiusSq R ∧ PolymerFolding.spectralRadiusSq R < PolymerFolding.pairingD R. All three spectral branches are witnessed in CompletePairingGraphMinimumLoopClassification/Sanity.lean by PolymerFolding.Sanity.complete_branch, PolymerFolding.Sanity.clique_branch, and PolymerFolding.Sanity.gap_branch, and the two concrete DNA stem constants also appear unconditionally in PolymerFolding.dna_specializations."
+      "justification": "The second conjunct of `PolymerFolding.dna_folding_entropy_rate_loop_trichotomy` gives the rate (2 + t) log q for every loop length when b = 0. The third gives equality of the rates at any two loop lengths when b > 0 and ρ(A)² = D. The fourth, under 0 < ρ(A)² < D, gives the strict jump at loop zero through the lower limit, the expansions at loops one to four, the expansion for every loop length at least five, and the constants 1/18 and -920/6517. The two constants are closed statements about fixed relations, and `PolymerFolding.dna_specializations` proves them with no hypothesis. The identification of the three spectral conditions with the graph classes is `PolymerFolding.graph_classes`. The bracketed conditions in the quotation are the hypotheses of the three branches."
     },
     {
       "id": "C2",
@@ -30,10 +30,10 @@
       "lean_statement_sha256": "4ddea2ee554b8a00896078b8e894a524a0eec7430a5ced9f9c6bfef9ff0063d9",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
+      "is_main": false,
       "witness_coverage": "required",
       "nonvacuous_witness": "PolymerFolding.Sanity.rate_properties_nonvacuous",
-      "justification": "PolymerFolding.rate_properties in Challenge.lean (proved in CompletePairingGraphMinimumLoopClassification/Rate.lean using PolymerFolding.delete_surplus in CompletePairingGraphMinimumLoopClassification/Counting.lean and PolymerFolding.limit_sup in CompletePairingGraphMinimumLoopClassification/Limit.lean) proves the exact equivalence between admitting a fold with at most s unpaired positions and admitting one with exactly m pairs (with no natural-number underflow since every valid fold satisfies 2 * M.card ≤ 2 * m + s), convergence to PolymerFolding.G_fold R l t for all 0 < t, equality with the supremum over Set.Ici (max 1 ⌈(l : ℝ) / t⌉₊), bounds in [Real.log (PolymerFolding.pairingD R), (2 + t) * Real.log (Fintype.card α)], monotonicity, concavity, continuity on (0, ∞), and existence of the right-hand limit at 0⁺ in [Real.log (PolymerFolding.pairingD R), 2 * Real.log (Fintype.card α)]."
+      "justification": "`PolymerFolding.rate_properties` proves the equivalence between at most s unpaired positions and exactly m pairs, convergence to the rate for every t > 0, equality with the supremum over m ≥ max(1, ⌈ℓ/t⌉), both bounds, monotonicity, concavity and continuity on the positive ray, and a right limit in [log D, 2 log q]. The Lean sequence runs over all natural sizes, which differs from the quoted range by a finite initial segment and leaves the limit unchanged. `PolymerFolding.N_fold` counts words, not pairs of a word and a fold."
     },
     {
       "id": "C3",
@@ -45,7 +45,7 @@
       "is_main": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "PolymerFolding.Sanity.graph_classes_nonvacuous",
-      "justification": "PolymerFolding.graph_classes in Challenge.lean (proved in CompletePairingGraphMinimumLoopClassification/Graph.lean) establishes exhaustion and pairwise exclusion of the three pairing-graph classes (complete, proper clique, and rank at least two), together with 1 ≤ PolymerFolding.pairingD R, 0 ≤ PolymerFolding.pairingB R, 0 < PolymerFolding.spectralRadiusSq R, the rank-1 spectral equivalence (PolymerFolding.adjacency R).rank = 1 ↔ PolymerFolding.spectralRadiusSq R = PolymerFolding.pairingD R, all three class characterizations (full ↔ PolymerFolding.pairingB R = 0, clique ↔ 0 < PolymerFolding.pairingB R ∧ PolymerFolding.spectralRadiusSq R = PolymerFolding.pairingD R, gap ↔ 0 < PolymerFolding.spectralRadiusSq R ∧ PolymerFolding.spectralRadiusSq R < PolymerFolding.pairingD R), positivity of PolymerFolding.pairingB R in Class III, and inclusion of every nonempty irreflexive relation in Class III."
+      "justification": "`PolymerFolding.graph_classes` proves that one of the three classes holds, that no two hold together, the equivalences of the complete class with b = 0, of the proper clique class with b > 0 and ρ(A)² = D, and of rank at least two with 0 < ρ(A)² < D, the equivalence of rank one with the first two classes, positivity of b in the third class, and that every irreflexive relation lies in the third class. The hypotheses are those of the source: at least two letters, symmetry and nonemptiness."
     },
     {
       "id": "C4",
@@ -54,10 +54,10 @@
       "lean_statement_sha256": "c6e6fc70cf99ab96d533a6c847a9c10f9e4dda551e45f380ae831bab9130e968",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
+      "is_main": false,
       "witness_coverage": "required",
       "nonvacuous_witness": "PolymerFolding.Sanity.clique_rate_nonvacuous",
-      "justification": "PolymerFolding.clique_rate in Challenge.lean (proved in CompletePairingGraphMinimumLoopClassification/Clique.lean) establishes for every nonempty proper clique S ⊂ Finset.univ with R x y ↔ x ∈ S ∧ y ∈ S that 1 ≤ S.card < Fintype.card α, PolymerFolding.pairingD R = S.card ^ 2, Real.sqrt (PolymerFolding.pairingD R) = S.card, 2 * PolymerFolding.pairingB R = Fintype.card α - S.card, and for every minimum loop l : ℕ the exact l-independent piecewise formula on both sides of 2 * (q - k) / k, the right-hand limit Real.log (PolymerFolding.pairingD R) as t → 0⁺, and the O(t ^ 4) expansion matching the absence of the l = 0, 1, 2, 3 Class III shifts."
+      "justification": "`PolymerFolding.clique_rate` takes R = S × S for a nonempty proper subset S. It proves 1 ≤ |S| < q, D = |S|², √D = |S|, 2b = q - |S|, the two-branch rate with equality at the threshold in the second branch, the right limit log D, and the expansion with error O(t⁴), for every loop length. The formula contains no loop length, so independence follows, and the four absent shifts are read from the common expansion."
     },
     {
       "id": "C5",
@@ -66,10 +66,10 @@
       "lean_statement_sha256": "73966ab3e8e700adcf07f3aee50b8124f10dcbf569d023d06909bc582947e594",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
+      "is_main": false,
       "witness_coverage": "required",
       "nonvacuous_witness": "PolymerFolding.Sanity.resolvent_invariants_nonvacuous",
-      "justification": "PolymerFolding.resolvent_invariants in Challenge.lean (proved in CompletePairingGraphMinimumLoopClassification/Rational.lean using CompletePairingGraphMinimumLoopClassification/Resolvent.lean and CompletePairingGraphMinimumLoopClassification/Algebra.lean) establishes for every Class III relation (2 ≤ (PolymerFolding.adjacency R).rank) that the resolvent operator X ↦ X - (PolymerFolding.pairingD R : ℝ)⁻¹ • (A * X * A) is bijective, Frobenius-symmetric, and strictly positive definite, that the trace series ∑_{d=0}^∞ (N * A ^ d * N * A ^ d).trace / (PolymerFolding.pairingD R : ℝ) ^ d has sum PolymerFolding.pairingS R, that 0 < PolymerFolding.pairingS R, and that PolymerFolding.pairingS R, PolymerFolding.g₂ R, PolymerFolding.r₂ R, PolymerFolding.kappa R, PolymerFolding.cStemConst R, PolymerFolding.c3Const R, and PolymerFolding.c4Const R are all rational."
+      "justification": "Under rank at least two, `PolymerFolding.resolvent_invariants` proves that X ↦ X - D⁻¹AXA is bijective, self-adjoint and positive definite for the trace form, that the trace series sums to S(A), that S(A) > 0, and that S(A), g₂(A), r₂(A), κ(A), the stem coefficient, c₃(A) and c₄(A) are rational. Bijectivity makes the inverse in `PolymerFolding.pairingS` the true inverse. The defining formulas agree term by term with `PolymerFolding.g₂`, `PolymerFolding.r₂`, `PolymerFolding.kappa`, `PolymerFolding.cStemConst`, `PolymerFolding.c3Const` and `PolymerFolding.c4Const`."
     },
     {
       "id": "C6",
@@ -78,14 +78,14 @@
       "lean_statement_sha256": "a417e8e81c305296567b2218498f51bb0a84efed0e7b60831eb26fb42a677b2c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
+      "is_main": false,
       "witness_coverage": "required",
       "nonvacuous_witness": "PolymerFolding.Sanity.jump_criterion_nonvacuous",
-      "justification": "PolymerFolding.jump_criterion in Challenge.lean (proved in CompletePairingGraphMinimumLoopClassification/Jump.lean, with 2 ≤ (PolymerFolding.adjacency R).rank → 0 < PolymerFolding.pairingB R supplied by PolymerFolding.graph_classes and the liminf form also appearing in PolymerFolding.dna_folding_entropy_rate_loop_trichotomy) establishes for every nonempty symmetric relation with 0 < PolymerFolding.pairingB R the existence of the right-hand limit g of PolymerFolding.G_fold R 0 at 0⁺, the biconditional Real.log (PolymerFolding.pairingD R) < g ↔ 2 ≤ (PolymerFolding.adjacency R).rank, and for rank at least two the explicit lower bound Real.log (PolymerFolding.pairingD R) < (1 / 2) * Real.log (2 * (PolymerFolding.pairingD R : ℝ) ^ 2 - (PolymerFolding.adjacency R ^ 4).trace) ≤ g."
+      "justification": "For b > 0, `PolymerFolding.jump_criterion` proves that the actual right limit of the loop-zero rate exists, that it exceeds log D exactly when the rank is at least two, and, for rank at least two, both displayed inequalities. The quoted first display assumes only rank at least two. `PolymerFolding.graph_classes` derives b > 0 from that, so no case is lost."
     },
     {
       "id": "C7",
-      "informal_statement": "> Fix any $(\\Sigma, R)$ with $\\mathrm{rank}(A) \\ge 2$ [$0 < \\rho(A)^2 < D$]. As $t \\to 0^+$ (with $(\\Sigma, R)$ and $\\ell$ fixed; no uniformity in $\\ell$ or $A$ is claimed):\n>\n> 2. **Regime $\\ell = 1$ (Branching-dominated slope doubling):**\n>    $$G_{1, R}(t) = \\log D + 2 t \\log\\!\\left(\\frac{\\sqrt{q}\\, e}{t}\\right) + O_A\\!\\big(t^2 \\log(1/t)\\big).$$\n>\n> 3. **Regime $\\ell = 2$ (Co-dominant bulge–branching fugacity shift):**\n>    $$G_{2, R}(t) = \\log D + t \\log\\!\\left(\\frac{(4 b + 2 q) e}{t}\\right) + O_A\\!\\big(t^2 \\log(1/t)\\big).$$\n>\n> 4. **Regime $\\ell = 3$ (Non-analytic branching singularity and depletion shift):**\n>    $$G_{3, R}(t) = \\log D + t \\log\\!\\left(\\frac{4 b e}{t}\\right) + 2\\left(\\frac{q}{4 b}\\right)^{3/2} t^{3/2} + c_3(A)\\, t^2 + O_A\\!\\big(t^{9/4}\\log^3(1/t)\\big),$$\n>    where\n>    $$c_3(A) := c_{\\mathrm{stem}}(A) - \\frac{9}{2}\\left(\\frac{q}{4 b}\\right)^3 \\;[\\ldots]$$\n>\n> 5. **Regime $\\ell = 4$ (Analytic quadratic branching shift):**\n>    $$G_{4, R}(t) = \\log D + t \\log\\!\\left(\\frac{4 b e}{t}\\right) + c_4(A)\\, t^2 + O_A\\!\\big(t^{9/4}\\log^3(1/t)\\big),$$\n>    where\n>    $$c_4(A) := c_{\\mathrm{stem}}(A) + 2\\left(\\frac{q}{4 b}\\right)^2 \\;[\\ldots]$$\n>\n> 6. **Regime $\\ell \\ge 5$ (Universal $\\ell$-independent stem-dominated law):**\n>    For every fixed integer $\\ell \\ge 5$,\n>    $$G_{\\ell, R}(t) = \\log D + t \\log\\!\\left(\\frac{4 b e}{t}\\right) + c_{\\mathrm{stem}}(A)\\, t^2 + O_{\\ell, A}\\!\\big(t^{9/4}\\log^3(1/t)\\big).$$. [Theorem context: For a nonempty symmetric pairing relation on a finite alphabet of size at least two the rate exists for each positive density. The rank-one formulas are independent of minimum loop length. In rank at least two the small-gap law has six regimes.]",
+      "informal_statement": "Fix any $(\\Sigma, R)$ with $\\mathrm{rank}(A) \\ge 2$ [$0 < \\rho(A)^2 < D$]. As $t \\to 0^+$ (with $(\\Sigma, R)$ and $\\ell$ fixed; no uniformity in $\\ell$ or $A$ is claimed):\n>\n> 2. **Regime $\\ell = 1$ (Branching-dominated slope doubling):**\n>    $$G_{1, R}(t) = \\log D + 2 t \\log\\!\\left(\\frac{\\sqrt{q}\\, e}{t}\\right) + O_A\\!\\big(t^2 \\log(1/t)\\big).$$\n>\n> 3. **Regime $\\ell = 2$ (Co-dominant bulge–branching fugacity shift):**\n>    $$G_{2, R}(t) = \\log D + t \\log\\!\\left(\\frac{(4 b + 2 q) e}{t}\\right) + O_A\\!\\big(t^2 \\log(1/t)\\big).$$\n>\n> 4. **Regime $\\ell = 3$ (Non-analytic branching singularity and depletion shift):**\n>    $$G_{3, R}(t) = \\log D + t \\log\\!\\left(\\frac{4 b e}{t}\\right) + 2\\left(\\frac{q}{4 b}\\right)^{3/2} t^{3/2} + c_3(A)\\, t^2 + O_A\\!\\big(t^{9/4}\\log^3(1/t)\\big),$$\n>    where\n>    $$c_3(A) := c_{\\mathrm{stem}}(A) - \\frac{9}{2}\\left(\\frac{q}{4 b}\\right)^3 \\;[\\ldots]$$\n>\n> 5. **Regime $\\ell = 4$ (Analytic quadratic branching shift):**\n>    $$G_{4, R}(t) = \\log D + t \\log\\!\\left(\\frac{4 b e}{t}\\right) + c_4(A)\\, t^2 + O_A\\!\\big(t^{9/4}\\log^3(1/t)\\big),$$\n>    where\n>    $$c_4(A) := c_{\\mathrm{stem}}(A) + 2\\left(\\frac{q}{4 b}\\right)^2 \\;[\\ldots]$$\n>\n> 6. **Regime $\\ell \\ge 5$ (Universal $\\ell$-independent stem-dominated law):**\n>    For every fixed integer $\\ell \\ge 5$,\n>    $$G_{\\ell, R}(t) = \\log D + t \\log\\!\\left(\\frac{4 b e}{t}\\right) + c_{\\mathrm{stem}}(A)\\, t^2 + O_{\\ell, A}\\!\\big(t^{9/4}\\log^3(1/t)\\big).$$. [Theorem context: For a nonempty symmetric pairing relation on a finite alphabet of size at least two the rate exists for each positive density. The rank-one formulas are independent of minimum loop length. In rank at least two the small-gap law has six regimes.]",
       "lean_theorem": "PolymerFolding.dna_folding_entropy_rate_loop_trichotomy",
       "lean_statement_sha256": "cd85586593d149b9e52b0c15041d69301c3f0da0f6cdcebf04341e6cde9a70eb",
       "fidelity": "exact",
@@ -93,7 +93,7 @@
       "is_main": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "PolymerFolding.Sanity.dna_folding_entropy_rate_loop_trichotomy_nonvacuous",
-      "justification": "PolymerFolding.dna_folding_entropy_rate_loop_trichotomy in Challenge.lean (proved in CompletePairingGraphMinimumLoopClassification/Final.lean using PolymerFolding.loop_one and PolymerFolding.loop_two in CompletePairingGraphMinimumLoopClassification/Short.lean, PolymerFolding.three_lower in CompletePairingGraphMinimumLoopClassification/Cubic.lean, PolymerFolding.four_lower in CompletePairingGraphMinimumLoopClassification/Quartic.lean, PolymerFolding.loop_three_upper and PolymerFolding.loop_four_upper in CompletePairingGraphMinimumLoopClassification/Sharp.lean, PolymerFolding.loop_long in CompletePairingGraphMinimumLoopClassification/Long.lean, and PolymerFolding.expansion_of_bounds in CompletePairingGraphMinimumLoopClassification/Final.lean) proves all five positive-loop asymptotic laws (l = 1, 2, 3, 4, and ∀ l ≥ 5) along nhdsWithin 0 (Set.Ioi 0) with exact leading, subleading, and quadratic terms and matching O(t ^ 2 * Real.log (1 / t)) and O(t ^ (9 / 4) * Real.log (1 / t) ^ 3) error bounds (preserving non-uniformity in l ≥ 5)."
+      "justification": "The fourth conjunct of `PolymerFolding.dna_folding_entropy_rate_loop_trichotomy` states the five expansions with the quoted main terms and error orders, as real powers and natural logarithms, for 0 < ρ(A)² < D. `PolymerFolding.graph_classes` proves that condition equivalent to rank at least two. For loop lengths at least five the quantifier stands outside the asymptotic estimate, matching the constant that may depend on ℓ and A. The coefficients are the definitions `PolymerFolding.c3Const`, `PolymerFolding.c4Const` and `PolymerFolding.cStemConst`."
     },
     {
       "id": "C8",
@@ -105,7 +105,7 @@
       "is_main": false,
       "witness_coverage": "required",
       "nonvacuous_witness": "PolymerFolding.Sanity.blowUp_law_nonvacuous",
-      "justification": "PolymerFolding.blowUp_law in Challenge.lean (proved in CompletePairingGraphMinimumLoopClassification/BlowUp.lean using CompletePairingGraphMinimumLoopClassification/Copies.lean) proves for every r ≥ 1 that PolymerFolding.N_fold (PolymerFolding.blowUp R r) l m s = r ^ (2 * m + s) * PolymerFolding.N_fold R l m s for all l, m, s : ℕ, PolymerFolding.G_fold (PolymerFolding.blowUp R r) l t = PolymerFolding.G_fold R l t + (2 + t) * Real.log r for all l : ℕ and 0 < t, and for 2 ≤ (PolymerFolding.adjacency R).rank the preservation of rank at least two and the invariance of Fintype.card / (4 * PolymerFolding.pairingB), PolymerFolding.cStemConst, PolymerFolding.c4Const, and PolymerFolding.c3Const."
+      "justification": "For every r ≥ 1, `PolymerFolding.blowUp_law` proves the word-count identity for all ℓ, m, s and the rate translation for all ℓ and t > 0, with no rank hypothesis. For rank at least two it proves invariance of q/(4b) and of the three coefficients. Copy labels are `Fin r` in place of 1 to r. The parenthetical description of the adjacency matrix is the identity `PolymerFolding.copy_adj`."
     },
     {
       "id": "C9",
@@ -117,7 +117,7 @@
       "is_main": false,
       "witness_coverage": "required",
       "nonvacuous_witness": "PolymerFolding.Sanity.involutive_coefficients_nonvacuous",
-      "justification": "PolymerFolding.involutive_coefficients in Challenge.lean (proved in CompletePairingGraphMinimumLoopClassification/Involutive.lean) proves for every symmetric nonempty relation on q ≥ 2 letters satisfying PolymerFolding.adjacency R ^ 2 = 1 (allowing fixed points) that rank = q, every PolymerFolding.degree R x = 1, PolymerFolding.pairingD R = q, PolymerFolding.pairingB R = (q - 1) / 2, PolymerFolding.pairingS R = q ^ 2, the exact rational formulas for PolymerFolding.cStemConst R, PolymerFolding.c4Const R > 0, and PolymerFolding.c3Const R < 0, and both sign biconditionals PolymerFolding.cStemConst R < 0 ↔ (Fintype.card α = 2 ∨ Fintype.card α = 3) and 0 < PolymerFolding.cStemConst R ↔ 4 ≤ Fintype.card α."
+      "justification": "Under A² = I, `PolymerFolding.involutive_coefficients` proves D = q, b = (q - 1)/2, S(A) = q², the three coefficient formulas, the signs of c₄ and c₃, negativity of the stem coefficient exactly for q = 2 or 3, and positivity exactly for q ≥ 4. Fixed points are allowed. The sentence naming the disjoint-edge and identity examples describes instances of the hypothesis A² = I. The theorem covers them by instantiation but does not itself state that they satisfy the hypothesis. `PolymerFolding.Sanity.identity_square` proves it for the identity at every size and `PolymerFolding.dna_specializations` for two disjoint edges."
     },
     {
       "id": "C10",
@@ -129,7 +129,7 @@
       "is_main": false,
       "witness_coverage": "required",
       "nonvacuous_witness": "PolymerFolding.Sanity.complete_simple_coefficients_nonvacuous",
-      "justification": "PolymerFolding.complete_simple_coefficients in Challenge.lean (proved in CompletePairingGraphMinimumLoopClassification/Simple.lean) proves for every complete irreflexive relation (∀ x y, R x y ↔ x ≠ y) on q ≥ 2 letters that rank = q, PolymerFolding.pairingD R = q * (q - 1), PolymerFolding.pairingB R = 1 / 2, and the exact rational formulas and strict signs for PolymerFolding.pairingS R, PolymerFolding.cStemConst R < 0, PolymerFolding.c4Const R > 0, and PolymerFolding.c3Const R < 0."
+      "justification": "With R x y equivalent to x ≠ y, `PolymerFolding.complete_simple_coefficients` proves D = q(q - 1), b = 1/2, the formula for S, the three coefficient formulas and their three signs, for every q ≥ 2. The natural subtraction in D does not truncate at these sizes."
     },
     {
       "id": "C11",
@@ -140,328 +140,328 @@
       "counts_as_lean": true,
       "is_main": false,
       "witness_coverage": "inapplicable",
-      "justification": "PolymerFolding.dna_specializations in Challenge.lean (proved in CompletePairingGraphMinimumLoopClassification/Final.lean using PolymerFolding.wc_data and PolymerFolding.wobble_data in CompletePairingGraphMinimumLoopClassification/DNA.lean, PolymerFolding.dna_limits in CompletePairingGraphMinimumLoopClassification/Main.lean, and PolymerFolding.loop_one and PolymerFolding.loop_two in CompletePairingGraphMinimumLoopClassification/Short.lean) proves unconditionally all 18 concrete assertions for PolymerFolding.R_WC and PolymerFolding.R_wobble on Fin 4: matrix properties, PolymerFolding.pairingD, PolymerFolding.pairingB, PolymerFolding.c3Const, PolymerFolding.c4Const, PolymerFolding.cStemConst, the l = 3 right limits Real.log 4 and Real.log 6, and the l = 1 and l = 2 small-gap expansions. It has zero outer binders (admissibility of PolymerFolding.R_WC and PolymerFolding.R_wobble is separately checked by PolymerFolding.Sanity.wc_admissible and PolymerFolding.Sanity.wobble_admissible)."
+      "justification": "`PolymerFolding.dna_specializations` has no hypotheses. It proves D, b, the three coefficients, the loop-three right limits log 4 and log 6, and the loop-one and loop-two expansions for `PolymerFolding.R_WC` and `PolymerFolding.R_wobble`. In the letter order A, T, G, C these relations are the edge sets AT, CG and AT, CG, GT of the quotation, hence two disjoint edges and a path on four vertices. The attribution to the earlier finding is not a mathematical assertion."
     }
   ],
   "footgun_signoffs": [
     {
       "declaration": "PolymerFolding.G_fold",
       "kind": "division_operator",
-      "justification": "The reciprocal (m : ℝ)⁻¹ evaluates to 0 at m = 0, which affects only a single index ignored by Filter.atTop. For 0 < t, PolymerFolding.rate_properties proves convergence along Filter.atTop and equality with the supremum over Set.Ici (max 1 ⌈(l : ℝ) / t⌉₊), where m ≥ 1."
+      "justification": "The inverse of the size m is zero at m = 0. This is one term of a sequence taken to infinity, so it does not affect the limit."
     },
     {
       "declaration": "PolymerFolding.G_fold",
       "kind": "junk_value_api",
-      "justification": "Real.log 0 = 0 can occur only on the finite prefix where ⌊t * m⌋₊ < l, which is ignored by Filter.atTop; on Set.Ici (max 1 ⌈(l : ℝ) / t⌉₊) for 0 < t, PolymerFolding.count_pos and PolymerFolding.floor_room ensure PolymerFolding.N_fold R l m ⌊t * m⌋₊ ≥ 1. PolymerFolding.rate_properties proves Filter.Tendsto to PolymerFolding.G_fold R l t for all 0 < t, so Filter.atTop.limUnder never returns a junk value on the theorem domains."
+      "justification": "`limUnder` is a default value only if the limit fails to exist. `PolymerFolding.rate_properties` proves convergence for every t > 0. For sizes from the stated cutoff on, `PolymerFolding.floor_room` and `PolymerFolding.count_pos` make the argument of the logarithm positive."
     },
     {
       "declaration": "PolymerFolding.N_fold",
       "kind": "junk_value_api",
-      "justification": "Nat.card returns 0 on infinite types, but every theorem in Challenge.lean invoking PolymerFolding.N_fold carries [Fintype α], making the subtype of functions Fin (2 * m + s) → α finite and Nat.card exact."
+      "justification": "`Nat.card` is zero on an infinite type. Words of a fixed length over a finite alphabet form a finite type, and every compared theorem assumes a finite alphabet or uses `Fin 4`."
     },
     {
       "declaration": "PolymerFolding.blowUp_law",
       "kind": "division_operator",
-      "justification": "Division by 4 * PolymerFolding.pairingB R and 4 * PolymerFolding.pairingB (PolymerFolding.blowUp R r) occurs only inside the branch 2 ≤ (PolymerFolding.adjacency R).rank under 1 ≤ r, where PolymerFolding.graph_classes proves 0 < PolymerFolding.pairingB R and the theorem itself proves 2 ≤ (PolymerFolding.adjacency (PolymerFolding.blowUp R r)).rank, so both denominators are strictly positive."
+      "justification": "The quotients by 4b are real and occur under rank at least two, where `PolymerFolding.graph_classes` gives b > 0. `PolymerFolding.blowUp_law` also transfers the rank condition to the blow-up."
     },
     {
       "declaration": "PolymerFolding.blowUp_law",
       "kind": "junk_value_api",
-      "justification": "Real.log r is evaluated under the explicit hypothesis 1 ≤ r, so (r : ℝ) ≥ 1 > 0 and Real.log never sees a nonpositive argument."
+      "justification": "The logarithm is taken at r, and the theorem assumes r ≥ 1."
     },
     {
       "declaration": "PolymerFolding.c3Const",
       "kind": "division_operator",
-      "justification": "The literal division 9 / 2 has nonzero denominator 2, and division by 4 * PolymerFolding.pairingB R is strictly positive on every Class III theorem domain (2 ≤ (PolymerFolding.adjacency R).rank implies 0 < PolymerFolding.pairingB R by PolymerFolding.graph_classes, and PolymerFolding.dna_specializations establishes 3 / 2 and 7 / 6 for PolymerFolding.R_WC and PolymerFolding.R_wobble)."
+      "justification": "The quotient by 4b takes the value zero only when b = 0. The theorems that evaluate the constant assume rank at least two, or a family or fixed relation in which b is proved positive."
     },
     {
       "declaration": "PolymerFolding.c4Const",
       "kind": "division_operator",
-      "justification": "Division by 4 * PolymerFolding.pairingB R has strictly positive denominator on every Class III theorem domain (0 < PolymerFolding.pairingB R by PolymerFolding.graph_classes, and explicitly 3 / 2 and 7 / 6 in PolymerFolding.dna_specializations)."
+      "justification": "The real quotient by 4b takes its default value only at b = 0. `PolymerFolding.graph_classes` proves b > 0 for rank at least two, and the theorems on named families prove the value of b."
     },
     {
       "declaration": "PolymerFolding.cStemConst",
       "kind": "division_operator",
-      "justification": "Division by 16 * PolymerFolding.pairingB R ^ 2 has strictly positive denominator on every Class III theorem domain because PolymerFolding.graph_classes proves 0 < PolymerFolding.pairingB R from 2 ≤ (PolymerFolding.adjacency R).rank, and PolymerFolding.dna_specializations proves positive values for PolymerFolding.R_WC and PolymerFolding.R_wobble."
+      "justification": "The denominator 16b² vanishes only at b = 0, which `PolymerFolding.graph_classes` identifies with the complete relation. No compared statement evaluates the constant there."
     },
     {
       "declaration": "PolymerFolding.clique_rate",
       "kind": "division_operator",
-      "justification": "Under S.Nonempty and S ≠ Finset.univ, k = S.card ≥ 1 > 0 so 2 * (q - k) / k has positive denominator; constants 4 and 24 are nonzero; and / t is evaluated on 0 < t and nhdsWithin 0 (Set.Ioi 0), where t > 0."
+      "justification": "The divisors are |S|, which is at least one because S is nonempty, the positive density t, and numerals."
     },
     {
       "declaration": "PolymerFolding.clique_rate",
       "kind": "junk_value_api",
-      "justification": "Under S.Nonempty and S ≠ Finset.univ, PolymerFolding.pairingD R = S.card ^ 2 ≥ 1, k ≥ 1, q - k ≥ 1, q ≥ 2, 4 * PolymerFolding.pairingB R = 2 * (q - k) > 0, and t > 0 on the domain, so every argument to Real.sqrt and Real.log is strictly positive."
+      "justification": "The square root is taken at the nonnegative number D. The logarithms are taken at |S|, q - |S|, 2 + t, t, q, D and 4be/t, all positive since 1 ≤ |S| < q and t > 0."
     },
     {
       "declaration": "PolymerFolding.complete_simple_coefficients",
       "kind": "division_operator",
-      "justification": "Under 2 ≤ Fintype.card α, q = (Fintype.card α : ℝ) ≥ 2 implies q ^ 2 - q - 1 ≥ 1 > 0, so every denominator 2, q ^ 2 - q - 1, 4 * (q ^ 2 - q - 1), and 16 * (q ^ 2 - q - 1) is strictly positive."
+      "justification": "The denominator contains q² - q - 1, which is at least one for q ≥ 2."
     },
     {
       "declaration": "PolymerFolding.complete_simple_coefficients",
       "kind": "nat_truncating_sub",
-      "justification": "Natural-number subtraction Fintype.card α - 1 is guarded by the explicit hypothesis 2 ≤ Fintype.card α, so no truncation at zero can occur."
+      "justification": "The expression q - 1 in the edge count is a natural subtraction. It does not truncate since the theorem assumes q ≥ 2."
     },
     {
       "declaration": "PolymerFolding.dna_folding_entropy_rate_loop_trichotomy",
       "kind": "division_operator",
-      "justification": "All denominators are strictly positive on their respective domains: m ≥ 1 on the Filter.atTop tail; k ≥ 1 in the Class II branch; constant 2; 4 * PolymerFolding.pairingB R > 0 in Class III by PolymerFolding.graph_classes; t > 0 on nhdsWithin 0 (Set.Ioi 0); and constants 18 and 6517."
+      "justification": "The divisors are k ≥ 1, the density t > 0, 4b with b > 0 in the spectral-gap branch, numerals, and the size m, whose zero value is a single term of the sequence."
     },
     {
       "declaration": "PolymerFolding.dna_folding_entropy_rate_loop_trichotomy",
       "kind": "junk_value_api",
-      "justification": "Every Real.sqrt and Real.log argument is strictly positive on its domain: Fintype.card α ≥ 2, k ≥ 1, Fintype.card α - k ≥ 1, PolymerFolding.pairingD R ≥ 1, 2 * (PolymerFolding.pairingD R : ℝ) ^ 2 - (PolymerFolding.adjacency R ^ 4).trace > (PolymerFolding.pairingD R : ℝ) ^ 2 ≥ 1 in Class III (PolymerFolding.fourth_trace), 4 * PolymerFolding.pairingB R > 0 in Class III, and t > 0 on nhdsWithin 0 (Set.Ioi 0)."
+      "justification": "The square root is taken at q ≥ 2. The logarithms in the rate formulas and main terms have positive arguments for t > 0, 1 ≤ k < q and b > 0. The trace expression exceeds D² by `PolymerFolding.fourth_trace`, hence is positive."
     },
     {
       "declaration": "PolymerFolding.dna_folding_entropy_rate_loop_trichotomy",
       "kind": "nat_truncating_sub",
-      "justification": "Static-only false positive on ((Fintype.card α : ℝ) - k) / k, which is subtraction in ℝ rather than ℕ (and even in ℕ satisfies k < Fintype.card α)."
+      "justification": "The static flag marks subtractions of real numbers. The alphabet size is cast to the reals before k is subtracted, so nothing truncates."
     },
     {
       "declaration": "PolymerFolding.dna_specializations",
       "kind": "division_operator",
-      "justification": "All constant denominators (2, 3, 6, 18, 6517) are nonzero, and / t and 1 / t are evaluated along nhdsWithin 0 (Set.Ioi 0) where t > 0."
+      "justification": "The rational constants have nonzero numerals as denominators, and the quotients by t are taken near zero from the right, where t > 0."
     },
     {
       "declaration": "PolymerFolding.dna_specializations",
       "kind": "junk_value_api",
-      "justification": "All arguments to Real.log (4, 6, 2 * Real.exp 1 / t, 14 * Real.exp 1 / t, 38 / 3 * Real.exp 1 / t, and 1 / t) are strictly positive along nhdsWithin 0 (Set.Ioi 0)."
+      "justification": "The logarithms are taken at 4, 6, and positive multiples of e/t or 1/t with t > 0."
     },
     {
       "declaration": "PolymerFolding.g₂",
       "kind": "division_operator",
-      "justification": "Division by (PolymerFolding.pairingD R : ℝ) has strictly positive denominator under the nonemptiness hypothesis ∃ x y, R x y assumed by every theorem invoking PolymerFolding.g₂ (1 ≤ PolymerFolding.pairingD R by PolymerFolding.graph_classes)."
+      "justification": "The divisor is the ordered edge count, which `PolymerFolding.graph_classes` proves to be at least one for a nonempty relation."
     },
     {
       "declaration": "PolymerFolding.involutive_coefficients",
       "kind": "division_operator",
-      "justification": "Under 2 ≤ Fintype.card α, q - 1 ≥ 1 > 0, so every denominator 2, 4 * (q - 1) ^ 2, and 16 * (q - 1) ^ 3 is strictly positive."
+      "justification": "The denominators are positive multiples of powers of q - 1, a real subtraction, and q ≥ 2."
     },
     {
       "declaration": "PolymerFolding.jump_criterion",
       "kind": "division_operator",
-      "justification": "The only division is the literal constant 1 / 2 with nonzero denominator 2."
+      "justification": "The only quotient is the numeral 1/2."
     },
     {
       "declaration": "PolymerFolding.jump_criterion",
       "kind": "junk_value_api",
-      "justification": "Under ∃ x y, R x y, PolymerFolding.pairingD R ≥ 1 > 0; inside the rank-at-least-two branch, PolymerFolding.fourth_trace proves 2 * (PolymerFolding.pairingD R : ℝ) ^ 2 - (PolymerFolding.adjacency R ^ 4).trace > (PolymerFolding.pairingD R : ℝ) ^ 2 ≥ 1, so both Real.log arguments are strictly positive."
+      "justification": "The trace logarithm occurs under rank at least two. There `PolymerFolding.fourth_trace` gives Tr(A⁴) < D², so the argument exceeds D² ≥ 1."
     },
     {
       "declaration": "PolymerFolding.pairingB",
       "kind": "division_operator",
-      "justification": "Division by 2 * (PolymerFolding.pairingD R : ℝ) has strictly positive denominator on every theorem domain because ∃ x y, R x y implies 1 ≤ PolymerFolding.pairingD R (PolymerFolding.graph_classes)."
+      "justification": "The divisor is twice the ordered edge count, positive for a nonempty relation by `PolymerFolding.graph_classes`."
     },
     {
       "declaration": "PolymerFolding.pairingS",
       "kind": "division_operator",
-      "justification": "The reciprocal (PolymerFolding.pairingD R : ℝ)⁻¹ has strictly positive argument on every theorem domain because ∃ x y, R x y implies 1 ≤ PolymerFolding.pairingD R (PolymerFolding.graph_classes)."
+      "justification": "The inverse of the ordered edge count is the source factor 1/D, and D ≥ 1 for a nonempty relation by `PolymerFolding.graph_classes`."
     },
     {
       "declaration": "PolymerFolding.pairingS",
       "kind": "junk_value_api",
-      "justification": "Function.invFun L N is applied to L X = X - (PolymerFolding.pairingD R : ℝ)⁻¹ • (A * X * A). On every Class III theorem domain (2 ≤ (PolymerFolding.adjacency R).rank), PolymerFolding.resolvent_invariants proves Function.Bijective L and that PolymerFolding.pairingS R equals the convergent Neumann trace series, so Function.invFun never returns a junk value there."
+      "justification": "`Function.invFun` is the true inverse where the map is bijective. `PolymerFolding.resolvent_invariants` proves bijectivity for rank at least two, the source range of the definition."
     },
     {
       "declaration": "PolymerFolding.rate_properties",
       "kind": "division_operator",
-      "justification": "For 0 < t, (l : ℝ) / t has positive denominator t, and (m : ℝ)⁻¹ is evaluated along Filter.atTop and on Set.Ici (max 1 ⌈(l : ℝ) / t⌉₊), where m ≥ 1."
+      "justification": "The cutoff divides by t > 0. The inverse of m is used from the cutoff max(1, ⌈ℓ/t⌉) on in the supremum, and at m = 0 only as one term of the convergent sequence."
     },
     {
       "declaration": "PolymerFolding.rate_properties",
       "kind": "junk_value_api",
-      "justification": "On Set.Ici (max 1 ⌈(l : ℝ) / t⌉₊) for 0 < t, PolymerFolding.N_fold R l m ⌊t * m⌋₊ ≥ 1 (PolymerFolding.count_pos, PolymerFolding.floor_room), PolymerFolding.pairingD R ≥ 1, and Fintype.card α ≥ 2, so all Real.log arguments are positive. The image of Set.Ici (max 1 ⌈(l : ℝ) / t⌉₊) is nonempty and bounded above by (2 + t) * Real.log (Fintype.card α) (PolymerFolding.limit_sup), so sSup is an exact supremum."
+      "justification": "The supremum ranges over a nonempty set, bounded above because `PolymerFolding.count_top` bounds the word count by q to the word length. The counts are positive from the cutoff on by `PolymerFolding.count_pos`."
     },
     {
       "declaration": "PolymerFolding.rate_properties",
       "kind": "nat_truncating_sub",
-      "justification": "In 2 * m + s - 2 * M.card ≤ s, every valid fold PolymerFolding.IsFold R l w M on Fin (2 * m + s) has pairwise disjoint arc endpoints, so 2 * M.card ≤ 2 * m + s always holds (proved via PolymerFolding.clique_necessary) and natural-number subtraction never underflows on any valid fold."
+      "justification": "The pairs of a fold have disjoint endpoints, so twice their number is at most the word length and the subtraction is the actual number of unpaired positions."
     },
     {
       "declaration": "PolymerFolding.resolvent_invariants",
       "kind": "division_operator",
-      "justification": "Under ∃ x y, R x y, PolymerFolding.pairingD R ≥ 1 > 0, so both (PolymerFolding.pairingD R : ℝ)⁻¹ and division by (PolymerFolding.pairingD R : ℝ) ^ d have strictly positive denominators for all d : ℕ."
+      "justification": "The divisors are D and its powers, with D ≥ 1 for a nonempty relation by `PolymerFolding.graph_classes`."
     },
     {
       "declaration": "PolymerFolding.resolvent_invariants",
       "kind": "nat_truncating_sub",
-      "justification": "Static-only false positive on Matrix.of (fun _ _ : α => (1 : ℝ)) - A, which is subtraction in Matrix α α ℝ rather than ℕ."
+      "justification": "The static flag marks subtraction of real matrices. No natural subtraction occurs in the statement."
     },
     {
       "declaration": "PolymerFolding.r₂",
       "kind": "division_operator",
-      "justification": "Division by (PolymerFolding.pairingD R : ℝ) has strictly positive denominator under the nonemptiness hypothesis ∃ x y, R x y assumed by every theorem invoking PolymerFolding.r₂ (1 ≤ PolymerFolding.pairingD R by PolymerFolding.graph_classes)."
+      "justification": "The divisor is the ordered edge count, at least one for a nonempty relation. The subtraction of a degree from the alphabet size is real."
     },
     {
       "declaration": "PolymerFolding.spectralRadiusSq",
       "kind": "junk_value_api",
-      "justification": "Under [Fintype α], 2 ≤ Fintype.card α, and symmetry of R, PolymerFolding.adjacency R is a real Hermitian matrix on a nonempty finite type, so spectrum ℝ (PolymerFolding.adjacency R) is finite and nonempty (PolymerFolding.spectral_test in CompletePairingGraphMinimumLoopClassification/Graph.lean) and sSup evaluates the exact maximum squared eigenvalue."
+      "justification": "The real supremum is taken over squares of real spectral values of a finite matrix, a finite set. For a symmetric matrix on a nonempty alphabet it is nonempty. Every compared theorem that mentions this quantity assumes symmetry and a nonempty relation."
     }
   ],
   "domain_model_checks": [
     {
       "decl": "PolymerFolding.R_wobble",
       "discipline": "math-bio",
-      "canonical_reference": "F. H. C. Crick, \"Codon-anticodon pairing: The wobble hypothesis\", Journal of Molecular Biology 19 (1966), 548-555 (wobble G-U/G-T pairing extending Watson-Crick pairing); encoded on Fin 4 in the Definitions and DNA Specializations sections of this work (Challenge.lean).",
+      "canonical_reference": "F. H. C. Crick, Codon-anticodon pairing: the wobble hypothesis, Journal of Molecular Biology 19 (1966), 548-555, for the G-U wobble pair, used here in its DNA form G-T. The relation AT, CG, GT is stated in Part 4 of the main theorem of our write-up, Complete Pairing-Graph and Minimum-Loop Classification of the Polymer Folding Entropy Rate.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Concrete binary relation on Fin 4 defined as PolymerFolding.R_WC x y ∨ (x = 1 ∧ y = 2) ∨ (x = 2 ∧ y = 1), adding the two orientations of T-G pairing under 0 = A, 1 = T, 2 = G, 3 = C. Symmetry and nonemptiness are proved in PolymerFolding.Sanity.wobble_admissible, and its rank, invariants, and small-gap laws are proved in PolymerFolding.dna_specializations."
+      "notes": "The relation on `Fin 4` that contains `PolymerFolding.R_WC` and the two ordered pairs (1, 2) and (2, 1). In the letter order A, T, G, C of the docstrings these are TG and GT."
     },
     {
       "decl": "PolymerFolding.R_WC",
       "discipline": "math-bio",
-      "canonical_reference": "J. D. Watson and F. H. C. Crick, \"Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid\", Nature 171 (1953), 737-738 (canonical A-T and G-C DNA base pairing); encoded on Fin 4 in the Definitions and DNA Specializations sections of this work (Challenge.lean).",
+      "canonical_reference": "J. D. Watson and F. H. C. Crick, Molecular structure of nucleic acids, Nature 171 (1953), 737-738, for the A-T and G-C pairs. The relation AT, CG is stated in Part 4 of the main theorem of our write-up, Complete Pairing-Graph and Minimum-Loop Classification of the Polymer Folding Entropy Rate.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Concrete binary relation on Fin 4 holding precisely for the four ordered pairs (0, 1), (1, 0), (2, 3), and (3, 2), encoding Watson-Crick base pairing {A-T, G-C} under the ordering 0 = A, 1 = T, 2 = G, 3 = C. Symmetry and nonemptiness are proved in PolymerFolding.Sanity.wc_admissible, and its invariants and small-gap laws are proved in PolymerFolding.dna_specializations."
+      "notes": "The relation on `Fin 4` that holds exactly at (0, 1), (1, 0), (2, 3) and (3, 2). With the letter order A, T, G, C of the docstring these are the two orientations of AT and of GC."
     },
     {
       "decl": "PolymerFolding.cStemConst",
       "discipline": "math-bio",
-      "canonical_reference": "Defined by this work in the Definitions section of this work (Challenge.lean).",
+      "canonical_reference": "Defined by this work, in the Definitions section of our write-up, Complete Pairing-Graph and Minimum-Loop Classification of the Polymer Folding Entropy Rate.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Takes [Fintype α] and a decidable relation R : α → α → Prop without any hypothesis preventing PolymerFolding.pairingB R = 0. Computes PolymerFolding.kappa R / (16 * PolymerFolding.pairingB R ^ 2) in ℝ; if PolymerFolding.pairingB R = 0, Lean's real division returns 0. Positivity 0 < PolymerFolding.pairingB R under 2 ≤ (PolymerFolding.adjacency R).rank (with 2 ≤ Fintype.card α, symmetry, and nonemptiness) is proved in PolymerFolding.graph_classes, rationality is proved in PolymerFolding.resolvent_invariants, and its l ≥ 5 quadratic-coefficient role is proved in PolymerFolding.dna_folding_entropy_rate_loop_trichotomy."
+      "notes": "`PolymerFolding.kappa` divided by 16 times the square of `PolymerFolding.pairingB`. The definition assumes nothing about the divisor, and the real quotient is zero when it vanishes. `PolymerFolding.graph_classes` proves `PolymerFolding.pairingB` positive for rank at least two."
     },
     {
       "decl": "PolymerFolding.pairingB",
       "discipline": "math-bio",
-      "canonical_reference": "Defined by this work in the Definitions section of this work (Challenge.lean).",
+      "canonical_reference": "Defined by this work, in the Definitions section of our write-up, Complete Pairing-Graph and Minimum-Loop Classification of the Polymer Folding Entropy Rate.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Takes [Fintype α] and a decidable relation R : α → α → Prop without assuming symmetry, nonemptiness, or cardinality bounds. Computes (∑ x : α, (PolymerFolding.degree R x : ℝ) * ((Fintype.card α : ℝ) - (PolymerFolding.degree R x : ℝ))) / (2 * (PolymerFolding.pairingD R : ℝ)) in ℝ, performing the subtraction in ℝ rather than ℕ. Because PolymerFolding.pairingD R can be 0 under this definition, Lean's real division returns 0 in that case; nonemptiness, 1 ≤ PolymerFolding.pairingD R, and 0 ≤ PolymerFolding.pairingB R are supplied and proved in PolymerFolding.graph_classes."
+      "notes": "The sum over letters x of d_x(q - d_x), with d_x the value of `PolymerFolding.degree` and q the alphabet size, divided by twice `PolymerFolding.pairingD`. The subtraction is real. The relation is not assumed nonempty, and for the empty relation the quotient is zero."
     },
     {
       "decl": "PolymerFolding.pairingD",
       "discipline": "math-bio",
-      "canonical_reference": "R. Diestel, Graph Theory (5th ed., Springer, 2017), Chapter 1 (sum of vertex degrees / total number of ordered pairs in R, counting each diagonal self-pair once); denoted D in the Definitions section of this work (Challenge.lean).",
+      "canonical_reference": "Defined by this work, in the Definitions section of our write-up, Complete Pairing-Graph and Minimum-Loop Classification of the Polymer Folding Entropy Rate.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Takes [Fintype α] and a decidable relation R : α → α → Prop with no symmetry, nonemptiness, or cardinality hypotheses. Returns the natural-number sum ∑ x : α, PolymerFolding.degree R x, which can equal 0 if R or α is empty. The lower bound 1 ≤ PolymerFolding.pairingD R is proved under 2 ≤ Fintype.card α, symmetry, and nonemptiness of R in PolymerFolding.graph_classes."
+      "notes": "The natural number obtained by summing `PolymerFolding.degree` over the alphabet, that is, the number of ordered pairs (x, y) with R x y. A related pair of distinct letters is counted in each orientation that holds, and a self-pair once. Symmetry is not assumed."
     },
     {
       "decl": "PolymerFolding.degree",
       "discipline": "math-bio",
-      "canonical_reference": "R. Diestel, Graph Theory (5th ed., Springer, 2017), Chapter 1 (vertex degree; here row sum of the 0-1 adjacency matrix counting a diagonal self-pair as 1); stated in the Definitions section of this work (Challenge.lean).",
+      "canonical_reference": "A. E. Brouwer and W. H. Haemers, Spectra of Graphs, Springer, 2012, Chapter 1, for the adjacency matrix and its row sums. Our write-up, Complete Pairing-Graph and Minimum-Loop Classification of the Polymer Folding Entropy Rate, defines d_x as the row sum in its Definitions section, so a self-pair counts once.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Takes [Fintype α], a decidable relation R : α → α → Prop, and x : α without assuming symmetry, nonemptiness, irreflexivity of R, or any lower bound on Fintype.card α. Returns the natural-number sum ∑ y : α, if R x y then 1 else 0, which may be 0 and counts a self-pair R x x as 1 when present. Symmetry, nonemptiness, and 2 ≤ Fintype.card α are assumed in theorems such as PolymerFolding.graph_classes and PolymerFolding.involutive_coefficients."
+      "notes": "The number of letters y with R x y, written as a sum of zeros and ones over a finite alphabet. A self-pair at x contributes one. No symmetry is assumed, so this is the count in the second argument."
     },
     {
       "decl": "PolymerFolding.kappa",
       "discipline": "math-bio",
-      "canonical_reference": "Defined by this work in the Definitions section of this work (Challenge.lean).",
+      "canonical_reference": "Defined by this work, in the Definitions section of our write-up, Complete Pairing-Graph and Minimum-Loop Classification of the Polymer Folding Entropy Rate.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Takes [Fintype α] and a decidable relation R : α → α → Prop with no symmetry, nonemptiness, cardinality, or rank hypotheses. Computes the real linear combination 2 * PolymerFolding.g₂ R + 2 * PolymerFolding.r₂ R - 8 * PolymerFolding.pairingB R ^ 2 - PolymerFolding.pairingS R directly from those four definitions, inheriting their totalized values outside the theorem hypotheses. Rationality under 2 ≤ Fintype.card α, symmetry, nonemptiness, and 2 ≤ (PolymerFolding.adjacency R).rank is proved in PolymerFolding.resolvent_invariants."
+      "notes": "Twice `PolymerFolding.g₂` plus twice `PolymerFolding.r₂`, minus eight times the square of `PolymerFolding.pairingB`, minus `PolymerFolding.pairingS`. No hypothesis is attached, so it inherits the default values of those four quantities."
     },
     {
       "decl": "PolymerFolding.pairingS",
       "discipline": "math-bio",
-      "canonical_reference": "Defined by this work in the Definitions section of this work (Challenge.lean).",
+      "canonical_reference": "Defined by this work, in the Definitions section of our write-up, Complete Pairing-Graph and Minimum-Loop Classification of the Polymer Folding Entropy Rate.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Takes [Fintype α] and a decidable relation R : α → α → Prop with no symmetry, nonemptiness, cardinality, or rank hypotheses. Forms A := PolymerFolding.adjacency R, N := Matrix.of (fun _ _ : α => (1 : ℝ)) - A, and L := fun X : Matrix α α ℝ => X - (PolymerFolding.pairingD R : ℝ)⁻¹ • (A * X * A), and returns Matrix.trace (Nᵀ * Function.invFun L N). The definition permits PolymerFolding.pairingD R = 0 (where (0 : ℝ)⁻¹ = 0) and non-bijective L (where Function.invFun L N returns an arbitrary matrix if N is not in the range of L or a chosen preimage if L is not injective); bijectivity of L, strict positivity, rationality, and equality with the Neumann trace series are proved under 2 ≤ Fintype.card α, symmetry, nonemptiness, and 2 ≤ (PolymerFolding.adjacency R).rank in PolymerFolding.resolvent_invariants."
+      "notes": "The trace of Nᵀ times a chosen preimage of N, where N is the all-ones matrix minus `PolymerFolding.adjacency` and the map is X ↦ X - D⁻¹AXA with D the value of `PolymerFolding.pairingD`. `Function.invFun` returns a preimage if one exists and a default matrix otherwise. The definition assumes no bijectivity. `PolymerFolding.resolvent_invariants` proves it for rank at least two."
     },
     {
       "decl": "PolymerFolding.adjacency",
       "discipline": "math-bio",
-      "canonical_reference": "C. Godsil and G. Royle, Algebraic Graph Theory (Springer, 2001), Chapter 8 (0-1 adjacency matrix of a graph, here allowing diagonal self-pairs); stated in the Definitions section of this work (Challenge.lean).",
+      "canonical_reference": "A. E. Brouwer and W. H. Haemers, Spectra of Graphs, Springer, 2012, Chapter 1. Our write-up, Complete Pairing-Graph and Minimum-Loop Classification of the Polymer Folding Entropy Rate, defines A in its Definitions section, with self-pairs on the diagonal.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Takes an arbitrary type α and decidable binary relation R : α → α → Prop without assuming finiteness of α or symmetry, nonemptiness, or irreflexivity of R. Constructs Matrix.of fun x y => if R x y then (1 : ℝ) else 0 in Matrix α α ℝ, retaining diagonal entries 1 whenever R x x holds. Finiteness, 2 ≤ Fintype.card α, symmetry, and nonemptiness of R are assumed in theorems such as PolymerFolding.graph_classes and PolymerFolding.resolvent_invariants."
+      "notes": "The real matrix with entry one where R x y holds and zero elsewhere. Diagonal entries follow R x x. Neither symmetry of R nor finiteness of the alphabet is assumed."
     },
     {
       "decl": "PolymerFolding.r₂",
       "discipline": "math-bio",
-      "canonical_reference": "Defined by this work in the Definitions section of this work (Challenge.lean).",
+      "canonical_reference": "Defined by this work, in the Definitions section of our write-up, Complete Pairing-Graph and Minimum-Loop Classification of the Polymer Folding Entropy Rate.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Takes [Fintype α] and a decidable relation R : α → α → Prop with no symmetry, nonemptiness, or cardinality hypotheses. Computes (∑ v : α, ((Fintype.card α : ℝ) - (PolymerFolding.degree R v : ℝ)) * ∑ x : α, if R x v then 0 else (PolymerFolding.degree R x : ℝ)) / (PolymerFolding.pairingD R : ℝ) in ℝ. Because PolymerFolding.pairingD R may be 0 under this definition, Lean's real division returns 0 in that case; PolymerFolding.resolvent_invariants assumes 2 ≤ Fintype.card α, symmetry, nonemptiness, and 2 ≤ (PolymerFolding.adjacency R).rank and proves rationality of PolymerFolding.r₂ R."
+      "notes": "The sum over letters v of (q - d_v) times the total degree of the letters x for which R x v fails, divided by `PolymerFolding.pairingD`. Degrees are values of `PolymerFolding.degree`. The quotient is zero for the empty relation."
     },
     {
       "decl": "PolymerFolding.g₂",
       "discipline": "math-bio",
-      "canonical_reference": "Defined by this work in the Definitions section of this work (Challenge.lean).",
+      "canonical_reference": "Defined by this work, in the Definitions section of our write-up, Complete Pairing-Graph and Minimum-Loop Classification of the Polymer Folding Entropy Rate.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Takes [Fintype α] and a decidable relation R : α → α → Prop with no symmetry, nonemptiness, or cardinality hypotheses. Computes (∑ x : α, (PolymerFolding.degree R x : ℝ) * ((Fintype.card α : ℝ) - (PolymerFolding.degree R x : ℝ)) ^ 2) / (PolymerFolding.pairingD R : ℝ) in ℝ. Because the definition allows PolymerFolding.pairingD R = 0, Lean's real division returns 0 when the denominator vanishes; PolymerFolding.resolvent_invariants supplies 2 ≤ Fintype.card α, symmetry, nonemptiness, and 2 ≤ (PolymerFolding.adjacency R).rank and proves rationality of PolymerFolding.g₂ R."
+      "notes": "The sum over letters x of d_x(q - d_x)², with d_x the value of `PolymerFolding.degree`, divided by `PolymerFolding.pairingD`. Nothing is assumed about the relation, and an empty relation gives zero."
     },
     {
       "decl": "PolymerFolding.c4Const",
       "discipline": "math-bio",
-      "canonical_reference": "Defined by this work in the Definitions section of this work (Challenge.lean).",
+      "canonical_reference": "Defined by this work, in the Definitions section of our write-up, Complete Pairing-Graph and Minimum-Loop Classification of the Polymer Folding Entropy Rate.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Takes [Fintype α] and a decidable relation R : α → α → Prop without any hypothesis excluding PolymerFolding.pairingB R = 0. Adds the quadratic branching term 2 * ((Fintype.card α : ℝ) / (4 * PolymerFolding.pairingB R)) ^ 2 to PolymerFolding.cStemConst R in ℝ; when PolymerFolding.pairingB R = 0, Lean's real division evaluates the inner quotient to 0. Strict positivity of PolymerFolding.pairingB R in Class III is proved in PolymerFolding.graph_classes, rationality is proved in PolymerFolding.resolvent_invariants, and its l = 4 quadratic-coefficient role is proved in PolymerFolding.dna_folding_entropy_rate_loop_trichotomy."
+      "notes": "`PolymerFolding.cStemConst` plus twice the square of q/(4b), where b is `PolymerFolding.pairingB`. The definition does not assume b nonzero. At b = 0 the real quotient is zero. It contains no loop length."
     },
     {
       "decl": "PolymerFolding.c3Const",
       "discipline": "math-bio",
-      "canonical_reference": "Defined by this work in the Definitions section of this work (Challenge.lean).",
+      "canonical_reference": "Defined by this work, in the Definitions section of our write-up, Complete Pairing-Graph and Minimum-Loop Classification of the Polymer Folding Entropy Rate.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Takes [Fintype α] and a decidable relation R : α → α → Prop without any hypothesis excluding PolymerFolding.pairingB R = 0. Subtracts the cubic depletion term 9 / 2 * ((Fintype.card α : ℝ) / (4 * PolymerFolding.pairingB R)) ^ 3 from PolymerFolding.cStemConst R in ℝ; when PolymerFolding.pairingB R = 0, Lean's real division evaluates the inner quotient to 0. Strict positivity of PolymerFolding.pairingB R in Class III is proved in PolymerFolding.graph_classes, rationality is proved in PolymerFolding.resolvent_invariants, and its l = 3 quadratic-coefficient role is proved in PolymerFolding.dna_folding_entropy_rate_loop_trichotomy."
+      "notes": "`PolymerFolding.cStemConst` minus nine halves of the cube of q/(4b), where b is `PolymerFolding.pairingB`. No sign or nonvanishing of b is part of the definition, and division by zero gives zero. It contains no loop length."
     },
     {
       "decl": "PolymerFolding.spectralRadiusSq",
       "discipline": "math-bio",
-      "canonical_reference": "R. A. Horn and C. R. Johnson, Matrix Analysis (2nd ed., Cambridge University Press, 2013), Chapter 1 (spectral radius of a matrix, squared here over the real spectrum of the adjacency matrix); stated in the Definitions section of this work (Challenge.lean).",
+      "canonical_reference": "R. A. Horn and C. R. Johnson, Matrix Analysis, second edition, Cambridge University Press, 2013, Chapter 1, for the spectral radius. Our write-up, Complete Pairing-Graph and Minimum-Loop Classification of the Polymer Folding Entropy Rate, defines ρ(A) in its Definitions section.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Takes [Fintype α] and a decidable relation R : α → α → Prop without assuming Nonempty α, symmetry, or nonemptiness of R. Evaluates the real sSup of (fun z : ℝ => z ^ 2) '' spectrum ℝ (PolymerFolding.adjacency R). When α is empty, spectrum ℝ (PolymerFolding.adjacency R) is empty and Lean's real sSup returns 0; under 2 ≤ Fintype.card α, symmetry, and nonemptiness of R, PolymerFolding.graph_classes proves 0 < PolymerFolding.spectralRadiusSq R and its rank-1 spectral equivalence."
+      "notes": "The real supremum of the squares of the real spectral values of `PolymerFolding.adjacency`. Symmetry is not assumed. For a symmetric relation on a nonempty alphabet the spectrum is real and the value is the square of the spectral radius. For a general relation complex eigenvalues are not seen, and the supremum of an empty set is zero."
     },
     {
       "decl": "PolymerFolding.G_fold",
       "discipline": "math-bio",
-      "canonical_reference": "Defined by this work in the Definitions section of this work (Challenge.lean).",
+      "canonical_reference": "Defined by this work, in the Definitions section of our write-up, Complete Pairing-Graph and Minimum-Loop Classification of the Polymer Folding Entropy Rate.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Takes an arbitrary type α, relation R : α → α → Prop, natural number l, and real parameter t with no hypotheses on α, R, l, or t. Defines Filter.atTop.limUnder of m ↦ (m : ℝ)⁻¹ * Real.log (PolymerFolding.N_fold R l m ⌊t * m⌋₊ : ℝ). The definition permits t ≤ 0 (where ⌊t * m⌋₊ = 0), m = 0 (where (0 : ℝ)⁻¹ = 0), and zero counts (where Real.log 0 = 0); convergence for 0 < t under [Fintype α], 2 ≤ Fintype.card α, symmetry, and nonemptiness of R is proved in PolymerFolding.rate_properties and PolymerFolding.dna_folding_entropy_rate_loop_trichotomy."
+      "notes": "The limit as m tends to infinity of log N divided by m, where N is the value of `PolymerFolding.N_fold` at m pairs and ⌊tm⌋ further positions, with natural floor and natural logarithm. The definition assumes neither t > 0 nor convergence, and is an unspecified real if there is no limit. `PolymerFolding.rate_properties` proves convergence for t > 0."
     },
     {
       "decl": "PolymerFolding.N_fold",
       "discipline": "math-bio",
-      "canonical_reference": "Defined by this work (building on non-crossing foldable words in M. S. Waterman, \"Secondary structure of single-stranded nucleic acids\", Studies in Foundations and Combinatorics, Advances in Mathematics Supplementary Studies, Vol. 1, 1978, and Gadgil and Krishnapur, \"Random words in free groups, non-crossing matchings and RNA secondary structures\", Indian J. Pure Appl. Math. 54, 2023) in the Definitions section of this work (Challenge.lean).",
+      "canonical_reference": "Defined by this work, in the Definitions section of our write-up, Complete Pairing-Graph and Minimum-Loop Classification of the Polymer Folding Entropy Rate.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Takes an arbitrary type α, relation R : α → α → Prop, and natural numbers l, m, s with no finiteness assumption on α and no hypotheses on R, l, m, or s. Evaluates Nat.card of the subtype of words w : Fin (2 * m + s) → α admitting some M : Finset (Fin (2 * m + s) × Fin (2 * m + s)) with PolymerFolding.IsFold R l w M and M.card = m. Because α need not be finite in this definition, Nat.card returns 0 if the subtype is infinite; theorems such as PolymerFolding.rate_properties and PolymerFolding.blowUp_law supply [Fintype α] so the subtype is finite and prove the equivalence with the unpaired-position budget."
+      "notes": "The number of words of length 2m + s for which some M satisfies `PolymerFolding.IsFold` and has exactly m pairs. Each word counts once. The alphabet is not assumed finite, and `Nat.card` gives zero when the set of such words is infinite."
     },
     {
       "decl": "PolymerFolding.IsFold",
       "discipline": "math-bio",
-      "canonical_reference": "M. S. Waterman, \"Secondary structure of single-stranded nucleic acids\", Studies in Foundations and Combinatorics, Advances in Mathematics Supplementary Studies, Vol. 1 (1978), pp. 167-212 (non-crossing planar matchings with minimum hairpin loop); generalized to an arbitrary pairing relation R and minimum loop l in the Definitions section of this work (Challenge.lean).",
+      "canonical_reference": "M. S. Waterman, Secondary structure of single-stranded nucleic acids, Studies in Foundations and Combinatorics, Advances in Mathematics Supplementary Studies 1 (1978), 167-212, and, for a general minimum hairpin loop, I. L. Hofacker, P. Schuster and P. F. Stadler, Combinatorics of RNA secondary structures, Discrete Applied Mathematics 88 (1998), 207-237. Our write-up, Complete Pairing-Graph and Minimum-Loop Classification of the Polymer Folding Entropy Rate, states the three conditions in its Definitions section.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Takes an arbitrary type α, binary relation R : α → α → Prop, natural numbers l and n, word w : Fin n → α (0-indexed), and finite set M : Finset (Fin n × Fin n) without imposing finiteness of α or symmetry, nonemptiness, or irreflexivity of R. Holds when every p ∈ M satisfies p.1.val + l < p.2.val and R (w p.1) (w p.2), and distinct p, a ∈ M share no endpoint and do not cross (¬(p.1 < a.1 ∧ a.1 < p.2 ∧ p.2 < a.2)). Finiteness of α, 2 ≤ Fintype.card α, symmetry, and nonemptiness of R are assumed in theorems such as PolymerFolding.rate_properties and PolymerFolding.dna_folding_entropy_rate_loop_trichotomy."
+      "notes": "A finite set M of position pairs (i, j) is a fold of w when each pair satisfies i + l < j and R (w i) (w j), and distinct pairs share no endpoint and do not cross. Both orders of two pairs are tested. Unpaired positions are allowed, no energy or weight appears, and the empty set qualifies."
     },
     {
       "decl": "PolymerFolding.blowUp",
       "discipline": "math-bio",
-      "canonical_reference": "Y. Zhao, Graph Theory and Additive Combinatorics (Cambridge University Press, 2023), Chapter 2 (uniform graph blow-up); stated in the Definitions section of this work (Challenge.lean).",
+      "canonical_reference": "L. Lovász, Large Networks and Graph Limits, American Mathematical Society Colloquium Publications 60, 2012, for blow-ups of graphs. Our write-up, Complete Pairing-Graph and Minimum-Loop Classification of the Polymer Folding Entropy Rate, defines the r-fold blow-up of a pairing relation, self-pairs included, in its Definitions section.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Takes an arbitrary type α, binary relation R : α → α → Prop, natural number r : ℕ, and pairs x y : α × Fin r, returning R x.1 y.1 while ignoring the Fin r copy coordinates. Imposes no hypotheses on r (including r = 0, where Fin 0 is empty), finiteness of α, or symmetry or nonemptiness of R; PolymerFolding.blowUp_law assumes 1 ≤ r together with [Fintype α], 2 ≤ Fintype.card α, symmetry, and nonemptiness of R."
+      "notes": "The relation on pairs of a letter and a label in `Fin r` that holds exactly when R holds between the two letters. Copies of a letter are related to each other exactly when the letter is related to itself. The value r = 0 is not excluded, and `PolymerFolding.blowUp_law` assumes r ≥ 1."
     }
   ]
 }

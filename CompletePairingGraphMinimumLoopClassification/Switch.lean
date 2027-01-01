@@ -8,7 +8,7 @@ module
 public import CompletePairingGraphMinimumLoopClassification.Graph
 public import Mathlib.Algebra.Order.Ring.Pow
 
-/-! # Exponential contraction by changing at most four letters -/
+/-! # One step of the contraction: changing at most four letters -/
 
 @[expose] public noncomputable section
 

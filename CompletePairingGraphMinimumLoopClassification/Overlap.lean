@@ -18,7 +18,7 @@ open scoped Classical Matrix
 
 open Finset
 
-/-- A closed form for the error made by replacing each partial sum by
+/-- A bound, uniform in B, for the error made by replacing each partial sum by
 the infinite geometric series. The main term uses B, although there are B+1 rows. -/
 theorem triangle_error {r : ℝ} (hr : ‖r‖ < 1) (B : ℕ) :
     |(∑ c ∈ range (B+1), ∑ d ∈ range (c+1), r^d) - B*(1-r)⁻¹| ≤
